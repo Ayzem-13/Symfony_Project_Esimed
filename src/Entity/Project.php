@@ -22,7 +22,7 @@ class Project
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     #[ORM\Column]
@@ -176,5 +176,12 @@ class Project
         }
 
         return $this;
+    }
+
+    public function computeSlug(\Symfony\Component\String\Slugger\SluggerInterface $slugger): void
+    {
+        if (!$this->slug || '-' === $this->slug) {
+            $this->slug = (string) $slugger->slug((string) $this->name)->lower();
+        }
     }
 }

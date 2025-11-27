@@ -9,7 +9,7 @@
     <ul>
     {% for project in projects %}
         <li>
-            <a href="{{ path('app_requirement_index', {'id': project.id}) }}">
+            <a href="{{ path('app_project_show', {'slug': project.slug}) }}">
                 <strong>{{ project.name }}</strong>
             </a>
             ({{ project.slug }})
