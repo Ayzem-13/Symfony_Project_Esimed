@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projects{% endblock %}
+
+{% block body %}
+<h1>Projects</h1>
+
+{% if projects %}
+    <ul>
+    {% for project in projects %}
+        <li>
+            <strong>{{ project.name }}</strong> ({{ project.slug }})
+            <p>{{ project.createdAt|date('Y-m-d') }}</p>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No projects found.</p>
+{% endif %}
+{% endblock %}
