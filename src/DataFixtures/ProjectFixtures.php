@@ -7,10 +7,15 @@ use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 class ProjectFixtures extends Fixture implements DependentFixtureInterface
 {
     public const PROJECT_REFERENCE_PREFIX = 'project_';
+
+    public function __construct(private SluggerInterface $slugger)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -27,10 +32,10 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface
         foreach ($projects as $index => $name) {
             $project = new Project();
             $project->setName($name);
-            $project->setSlug($this->generateSlug($name));
             $project->setResponsible($user);
             $project->setCreatedAt(new \DateTimeImmutable());
             $project->setUpdatedAt(new \DateTimeImmutable());
+            $project->computeSlug($this->slugger);
 
             $manager->persist($project);
             $this->addReference(self::PROJECT_REFERENCE_PREFIX . $index, $project);
@@ -44,15 +49,5 @@ class ProjectFixtures extends Fixture implements DependentFixtureInterface
         return [
             UserFixtures::class,
         ];
-    }
-
-    private function generateSlug(string $name): string
-    {
-        return strtolower(
-            trim(
-                preg_replace('/[^a-zA-Z0-9]+/', '-', $name),
-                '-'
-            )
-        );
     }
 }

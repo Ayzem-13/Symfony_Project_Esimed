@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tasks - {{ milestone.label }}{% endblock %}
+
+{% block body %}
+<h1>Tasks for {{ milestone.label }}</h1>
+
+{% if tasks %}
+    <ul>
+    {% for task in tasks %}
+        <li>
+            <strong>{{ task.label }}</strong>
+            <p>{{ task.description }}</p>
+            <p>Status: {{ task.status }}</p>
+            <p>Workload: {{ task.workloadDays }} days</p>
+            <p>Planned: {{ task.plannedStartDate|date('Y-m-d') }}</p>
+            {% if task.actualStartDate %}
+                <p>Actual: {{ task.actualStartDate|date('Y-m-d') }}</p>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No tasks found.</p>
+{% endif %}
+
+<a href="{{ path('app_milestone_index', {'slug': milestone.project.slug}) }}">Back to milestones</a>
+{% endblock %}
