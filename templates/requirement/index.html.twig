@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Requirements - {{ project.name }}{% endblock %}
+
+{% block body %}
+<h1>Requirements for {{ project.name }}</h1>
+
+{% if requirements %}
+    <ul>
+    {% for requirement in requirements %}
+        <li>
+            <strong>{{ requirement.description }}</strong>
+            <p>Type: {{ requirement.type }}</p>
+            {% if requirement.category %}
+                <p>Category: {{ requirement.category }}</p>
+            {% endif %}
+            <p>Created: {{ requirement.createdAt|date('Y-m-d') }}</p>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No requirements found.</p>
+{% endif %}
+
+<a href="{{ path('app_project_index') }}">Back to projects</a>
+{% endblock %}

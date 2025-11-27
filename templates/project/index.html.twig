@@ -9,7 +9,10 @@
     <ul>
     {% for project in projects %}
         <li>
-            <strong>{{ project.name }}</strong> ({{ project.slug }})
+            <a href="{{ path('app_requirement_index', {'id': project.id}) }}">
+                <strong>{{ project.name }}</strong>
+            </a>
+            ({{ project.slug }})
             <p>{{ project.createdAt|date('Y-m-d') }}</p>
         </li>
     {% endfor %}
