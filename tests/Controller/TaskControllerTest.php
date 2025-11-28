@@ -32,7 +32,7 @@ final class TaskControllerTest extends WebTestCase
 
     public function testIndexWithInvalidMilestoneId(): void
     {
-        $this->client->request('GET', '/milestone/00000000-0000-0000-0000-000000000000/task');
+        $this->client->request('GET', '/milestone/testt/task');
 
         self::assertResponseStatusCodeSame(404);
     }
