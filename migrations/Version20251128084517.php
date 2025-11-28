@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Auto-generated Migration: Please modify to your needs!
  */
-final class Version20251126124212 extends AbstractMigration
+final class Version20251128084517 extends AbstractMigration
 {
     public function getDescription(): string
     {
@@ -24,6 +24,7 @@ final class Version20251126124212 extends AbstractMigration
         $this->addSql('CREATE INDEX IDX_4FAC8382166D1F9C ON milestone (project_id)');
         $this->addSql('CREATE INDEX IDX_4FAC8382602AD315 ON milestone (responsible_id)');
         $this->addSql('CREATE TABLE project (id UUID NOT NULL, name VARCHAR(255) NOT NULL, slug VARCHAR(255) NOT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, responsible_id UUID NOT NULL, PRIMARY KEY (id))');
+        $this->addSql('CREATE UNIQUE INDEX UNIQ_2FB3D0EE989D9B62 ON project (slug)');
         $this->addSql('CREATE INDEX IDX_2FB3D0EE602AD315 ON project (responsible_id)');
         $this->addSql('CREATE TABLE requirement (id UUID NOT NULL, description TEXT NOT NULL, type VARCHAR(50) NOT NULL, category VARCHAR(255) DEFAULT NULL, created_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, updated_at TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL, project_id UUID NOT NULL, PRIMARY KEY (id))');
         $this->addSql('CREATE INDEX IDX_DB3F5550166D1F9C ON requirement (project_id)');
