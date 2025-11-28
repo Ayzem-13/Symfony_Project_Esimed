@@ -15,6 +15,7 @@
                         <p>Category: {{ requirement.category }}</p>
                     {% endif %}
                     <p>Created: {{ requirement.createdAt|date('Y-m-d') }}</p>
+                    <p>Updated: {{ requirement.updatedAt |date('Y-m-d') }}</p>
                 </li>
             {% endfor %}
         </ul>
