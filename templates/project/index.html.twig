@@ -5,18 +5,36 @@
 {% block body %}
 <h1>Projects</h1>
 
+{% if app.user %}
+    <a href="{{ path('app_project_new') }}">Create new</a>
+{% endif %}
+
 {% if projects %}
-    <ul>
-    {% for project in projects %}
-        <li>
-            <a href="{{ path('app_project_show', {'slug': project.slug}) }}">
-                <strong>{{ project.name }}</strong>
-            </a>
-            ({{ project.slug }})
-            <p>{{ project.createdAt|date('Y-m-d') }}</p>
-        </li>
-    {% endfor %}
-    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Responsible</th>
+                <th>Created</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for project in projects %}
+            <tr>
+                <td>{{ project.name }}</td>
+                <td>{{ project.responsible.firstName }} {{ project.responsible.lastName }}</td>
+                <td>{{ project.createdAt|date('Y-m-d H:i:s')}}</td>
+                <td>
+                    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">show</a>
+                    {% if app.user %}
+                        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">edit</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
 {% else %}
     <p>No projects found.</p>
 {% endif %}

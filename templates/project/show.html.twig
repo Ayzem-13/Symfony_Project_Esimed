@@ -5,14 +5,37 @@
 {% block body %}
     <h1>{{ project.name }}</h1>
 
-    <p><strong>Slug:</strong> {{ project.slug }}</p>
-    <p><strong>Created:</strong> {{ project.createdAt|date('Y-m-d') }}</p>
-    <p><strong>Updated:</strong> {{ project.updatedAt|date('Y-m-d') }}</p>
+    <table>
+        <tbody>
+            <tr>
+                <th>Name</th>
+                <td>{{ project.name }}</td>
+            </tr>
+            <tr>
+                <th>Responsible</th>
+                <td>{{ project.responsible.firstName }} {{ project.responsible.lastName }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ project.createdAt|date('Y-m-d H:i:s') }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ project.updatedAt|date('Y-m-d H:i:s') }}</td>
+            </tr>
+        </tbody>
+    </table>
 
     <div>
         <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">View Requirements</a>
         <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">View Milestones</a>
     </div>
 
-    <a href="{{ path('app_project_index') }}">Back to projects</a>
+    <a href="{{ path('app_project_index') }}">back to list</a>
+
+    {% if app.user %}
+        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">edit</a>
+
+        {{ include('project/_delete_form.html.twig') }}
+    {% endif %}
 {% endblock %}
