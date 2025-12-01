@@ -1,0 +1,19 @@
+{# Stimulus controller: assets/controllers/requirement-form_controller.js #}
+{# Disables category field when type is 'functional' #}
+<div data-controller="requirement-form">
+    {{ form_start(form) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.type, {
+            'attr': {
+                'data-requirement-form-target': 'type',
+                'data-action': 'change->requirement-form#toggleCategory'
+            }
+        }) }}
+        {{ form_row(form.category, {
+            'attr': {
+                'data-requirement-form-target': 'category'
+            }
+        }) }}
+        <button class="btn">{{ button_label|default('Save') }}</button>
+    {{ form_end(form) }}
+</div>

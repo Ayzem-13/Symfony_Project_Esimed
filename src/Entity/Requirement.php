@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\RequirementRepository;
+use App\Enum\RequirementType;
+use App\Enum\RequirementCategory;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -10,6 +12,8 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: RequirementRepository::class)]
 class Requirement
@@ -23,11 +27,11 @@ class Requirement
     #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    #[ORM\Column(length: 50)]
-    private ?string $type = null;
+    #[ORM\Column(type: 'string', enumType: RequirementType::class)]
+    private ?RequirementType $type = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $category = null;
+    #[ORM\Column(type: 'string', enumType: RequirementCategory::class, nullable: true)]
+    private ?RequirementCategory $category = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -67,24 +71,24 @@ class Requirement
         return $this;
     }
 
-    public function getType(): ?string
+    public function getType(): ?RequirementType
     {
         return $this->type;
     }
 
-    public function setType(string $type): static
+    public function setType(RequirementType $type): static
     {
         $this->type = $type;
 
         return $this;
     }
 
-    public function getCategory(): ?string
+    public function getCategory(): ?RequirementCategory
     {
         return $this->category;
     }
 
-    public function setCategory(?string $category): static
+    public function setCategory(?RequirementCategory $category): static
     {
         $this->category = $category;
 
@@ -152,5 +156,24 @@ class Requirement
         }
 
         return $this;
+    }
+
+    /**
+     * Validates that category is only set for non-functional requirements
+     */
+    #[Assert\Callback]
+    public function validateCategoryForType(ExecutionContextInterface $context): void
+    {
+        if ($this->type === RequirementType::FUNCTIONAL && $this->category !== null) {
+            $context->buildViolation('Category cannot be set for functional requirements.')
+                ->atPath('category')
+                ->addViolation();
+        }
+
+        if ($this->type === RequirementType::NON_FUNCTIONAL && $this->category === null) {
+            $context->buildViolation('Category is required for non-functional requirements.')
+                ->atPath('category')
+                ->addViolation();
+        }
     }
 }

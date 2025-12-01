@@ -5,24 +5,42 @@
 {% block body %}
     <h1>Requirements for {{ project.name }}</h1>
 
+    {% if app.user %}
+        <a href="{{ path('app_requirement_new', {'slug': project.slug}) }}">Create new</a>
+    {% endif %}
+
     {% if requirements %}
-        <ul>
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Created</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
             {% for requirement in requirements %}
-                <li>
-                    <strong>{{ requirement.description }}</strong>
-                    <p>Type: {{ requirement.type }}</p>
-                    {% if requirement.category %}
-                        <p>Category: {{ requirement.category }}</p>
-                    {% endif %}
-                    <p>Created: {{ requirement.createdAt|date('Y-m-d') }}</p>
-                    <p>Updated: {{ requirement.updatedAt |date('Y-m-d') }}</p>
-                </li>
+                <tr>
+                    <td>{{ requirement.description }}</td>
+                    <td>{{ requirement.type.value }}</td>
+                    <td>{{ requirement.category.value ?? '' }}</td>
+                    <td>{{ requirement.createdAt|date('Y-m-d H:i:s') }}</td>
+                    <td>
+                        <a href="{{ path('app_requirement_show', {'slug': project.slug, 'id': requirement.id}) }}">show</a>
+                        {% if app.user %}
+                            <a href="{{ path('app_requirement_edit', {'slug': project.slug, 'id': requirement.id}) }}">edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
             {% endfor %}
-        </ul>
+            </tbody>
+        </table>
     {% else %}
         <p>No requirements found.</p>
     {% endif %}
 
     <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">View Milestones</a>
-    <a href="{{ path('app_project_index') }}">Back to projects</a>
+    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">Back to project</a>
 {% endblock %}
