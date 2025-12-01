@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Milestone{% endblock %}
+
+{% block body %}
+    <h1>Create new Milestone for {{ project.name }}</h1>
+
+    {{ include('milestone/_form.html.twig') }}
+
+    <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">back to list</a>
+{% endblock %}

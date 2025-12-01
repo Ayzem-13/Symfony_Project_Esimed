@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Milestone - {{ milestone.label }}{% endblock %}
+
+{% block body %}
+    <h1>{{ milestone.label }}</h1>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Label</th>
+                <td>{{ milestone.label }}</td>
+            </tr>
+            <tr>
+                <th>Planned Delivery Date</th>
+                <td>{{ milestone.plannedDeliveryDate|date('Y-m-d H:i:s') }}</td>
+            </tr>
+            <tr>
+                <th>Actual Delivery Date</th>
+                <td>{{ milestone.actualDeliveryDate ? milestone.actualDeliveryDate|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Responsible</th>
+                <td>{{ milestone.responsible.email }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">back to list</a>
+
+    {% if app.user %}
+        <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">edit</a>
+
+        {{ include('milestone/_delete_form.html.twig') }}
+    {% endif %}
+{% endblock %}

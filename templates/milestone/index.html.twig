@@ -3,25 +3,44 @@
 {% block title %}Milestones - {{ project.name }}{% endblock %}
 
 {% block body %}
-<h1>Milestones for {{ project.name }}</h1>
+    <h1>Milestones for {{ project.name }}</h1>
 
-{% if milestones %}
-    <ul>
-    {% for milestone in milestones %}
-        <li>
-            <a href="{{ path('app_task_index', {'id': milestone.id}) }}">
-                <strong>{{ milestone.label }}</strong>
-            </a>
-            <p>Planned: {{ milestone.plannedDeliveryDate|date('Y-m-d') }}</p>
-            {% if milestone.actualDeliveryDate %}
-                <p>Actual: {{ milestone.actualDeliveryDate|date('Y-m-d') }}</p>
-            {% endif %}
-        </li>
-    {% endfor %}
-    </ul>
-{% else %}
-    <p>No milestones found.</p>
-{% endif %}
+    {% if app.user %}
+        <a href="{{ path('app_milestone_new', {'slug': project.slug}) }}">Create new</a>
+    {% endif %}
 
-<a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">Back to requirements</a>
+    {% if milestones %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Label</th>
+                    <th>Planned Delivery</th>
+                    <th>Actual Delivery</th>
+                    <th>Responsible</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for milestone in milestones %}
+                <tr>
+                    <td>{{ milestone.label }}</td>
+                    <td>{{ milestone.plannedDeliveryDate|date('Y-m-d H:i:s') }}</td>
+                    <td>{{ milestone.actualDeliveryDate ? milestone.actualDeliveryDate|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ milestone.responsible.email }}</td>
+                    <td>
+                        <a href="{{ path('app_milestone_show', {'slug': project.slug, 'id': milestone.id}) }}">show</a>
+                        {% if app.user %}
+                            <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">edit</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No milestones found.</p>
+    {% endif %}
+
+    <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">View Requirements</a>
+    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">Back to project</a>
 {% endblock %}

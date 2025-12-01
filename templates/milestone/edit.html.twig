@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Milestone{% endblock %}
+
+{% block body %}
+    <h1>Edit Milestone</h1>
+
+    {{ include('milestone/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">back to list</a>
+
+    {{ include('milestone/_delete_form.html.twig') }}
+{% endblock %}
