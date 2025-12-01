@@ -4,6 +4,8 @@ namespace App\DataFixtures;
 
 use App\Entity\Project;
 use App\Entity\Requirement;
+use App\Enum\RequirementType;
+use App\Enum\RequirementCategory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -22,79 +24,79 @@ class RequirementFixtures extends Fixture implements DependentFixtureInterface
         $requirements = [
             [
                 'description' => 'Implement single sign-on with OAuth 2.0 integration',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 0,
             ],
             [
                 'description' => 'Responsive design supporting mobile, tablet and desktop',
-                'type' => 'non-functional',
-                'category' => 'user-interface',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::USER_INTERFACE,
                 'projectIndex' => 0,
             ],
             [
                 'description' => 'User profile management with avatar upload',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 0,
             ],
             [
                 'description' => 'Real-time data synchronization across devices',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 1,
             ],
             [
                 'description' => 'Application must support offline mode',
-                'type' => 'non-functional',
-                'category' => 'quality',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::QUALITY,
                 'projectIndex' => 1,
             ],
             [
                 'description' => 'Page load time must not exceed 2 seconds',
-                'type' => 'non-functional',
-                'category' => 'performance',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::PERFORMANCE,
                 'projectIndex' => 1,
             ],
             [
                 'description' => 'Migrate all services to AWS infrastructure',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 2,
             ],
             [
                 'description' => 'Ensure 99.9% uptime SLA',
-                'type' => 'non-functional',
-                'category' => 'quality',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::QUALITY,
                 'projectIndex' => 2,
             ],
             [
                 'description' => 'All data must be encrypted in transit and at rest',
-                'type' => 'non-functional',
-                'category' => 'data',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::DATA,
                 'projectIndex' => 2,
             ],
             [
                 'description' => 'Support multiple payment methods (credit card, PayPal, Stripe)',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 3,
             ],
             [
                 'description' => 'PCI DSS compliance for payment processing',
-                'type' => 'non-functional',
-                'category' => 'data',
+                'type' => RequirementType::NON_FUNCTIONAL,
+                'category' => RequirementCategory::DATA,
                 'projectIndex' => 3,
             ],
             [
                 'description' => 'Interactive charts with drill-down capabilities',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 4,
             ],
             [
                 'description' => 'Export reports in PDF and Excel formats',
-                'type' => 'functional',
+                'type' => RequirementType::FUNCTIONAL,
                 'category' => null,
                 'projectIndex' => 4,
             ],
