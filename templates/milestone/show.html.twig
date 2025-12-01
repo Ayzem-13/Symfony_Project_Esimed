@@ -26,6 +26,8 @@
         </tbody>
     </table>
 
+    <a href="{{ path('app_task_index', {'id': milestone.id}) }}">view tasks</a>
+
     <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">back to list</a>
 
     {% if app.user %}

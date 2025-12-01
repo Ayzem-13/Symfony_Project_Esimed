@@ -32,6 +32,8 @@
                         {% if app.user %}
                             <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">edit</a>
                         {% endif %}
+                            <a href="{{ path('app_task_index', {'id': milestone.id}) }}">view tasks</a>
+
                     </td>
                 </tr>
             {% endfor %}

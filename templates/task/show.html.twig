@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Task{% endblock %}
+
+{% block body %}
+    <h1>Task</h1>
+
+    <table>
+        <tbody>
+            <tr>
+                <th>Label</th>
+                <td>{{ task.label }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ task.description }}</td>
+            </tr>
+            <tr>
+                <th>Workload Days</th>
+                <td>{{ task.workloadDays }}</td>
+            </tr>
+            <tr>
+                <th>Planned Start Date</th>
+                <td>{{ task.plannedStartDate|date('Y-m-d') }}</td>
+            </tr>
+            <tr>
+                <th>Actual Start Date</th>
+                <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ task.status }}</td>
+            </tr>
+            <tr>
+                <th>Responsible</th>
+                <td>{{ task.responsible.email }}</td>
+            </tr>
+            <tr>
+                <th>Milestone</th>
+                <td>{{ task.milestone.label }}</td>
+            </tr>
+            <tr>
+                <th>Parent Task</th>
+                <td>
+                    {% if task.previousTask %}
+                        <a href="{{ path('app_task_show', {'id': milestone.id, 'task': task.previousTask.id}) }}">{{ task.previousTask.label }}</a>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Child Tasks</th>
+                <td>
+                    {% if task.nextTasks|length > 0 %}
+                        <ul>
+                            {% for nextTask in task.nextTasks %}
+                                <li><a href="{{ path('app_task_show', {'id': milestone.id, 'task': nextTask.id}) }}">{{ nextTask.label }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Requirements</th>
+                <td>
+                    {% if task.requirements|length > 0 %}
+                        <ul>
+                            {% for requirement in task.requirements %}
+                                <li>{{ requirement.description }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        None
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_task_index', {'id': milestone.id}) }}">back to list</a>
+
+    {% if app.user %}
+        <a href="{{ path('app_task_edit', {'id': milestone.id, 'task': task.id}) }}">edit</a>
+
+        {{ include('task/_delete_form.html.twig') }}
+    {% endif %}
+{% endblock %}

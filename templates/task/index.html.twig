@@ -5,21 +5,42 @@
 {% block body %}
 <h1>Tasks for {{ milestone.label }}</h1>
 
+{% if app.user %}
+    <a href="{{ path('app_task_new', {'id': milestone.id}) }}" class="btn">Create new task</a>
+{% endif %}
+
 {% if tasks %}
-    <ul>
-    {% for task in tasks %}
-        <li>
-            <strong>{{ task.label }}</strong>
-            <p>{{ task.description }}</p>
-            <p>Status: {{ task.status }}</p>
-            <p>Workload: {{ task.workloadDays }} days</p>
-            <p>Planned: {{ task.plannedStartDate|date('Y-m-d') }}</p>
-            {% if task.actualStartDate %}
-                <p>Actual: {{ task.actualStartDate|date('Y-m-d') }}</p>
-            {% endif %}
-        </li>
-    {% endfor %}
-    </ul>
+    <table>
+        <thead>
+            <tr>
+                <th>Label</th>
+                <th>Status</th>
+                <th>Workload (days)</th>
+                <th>Planned Start</th>
+                <th>Actual Start</th>
+                <th>Responsible</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for task in tasks %}
+            <tr>
+                <td>{{ task.label }}</td>
+                <td>{{ task.status }}</td>
+                <td>{{ task.workloadDays }}</td>
+                <td>{{ task.plannedStartDate|date('Y-m-d') }}</td>
+                <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'N/A' }}</td>
+                <td>{{ task.responsible.email }}</td>
+                <td>
+                    <a href="{{ path('app_task_show', {'id': milestone.id, 'task': task.id}) }}">show</a>
+                    {% if app.user %}
+                        <a href="{{ path('app_task_edit', {'id': milestone.id, 'task': task.id}) }}">edit</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
 {% else %}
     <p>No tasks found.</p>
 {% endif %}

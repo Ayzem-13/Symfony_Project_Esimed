@@ -1,0 +1,12 @@
+{{ form_start(form) }}
+    {{ form_row(form.label) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.workloadDays) }}
+    {{ form_row(form.plannedStartDate) }}
+    {{ form_row(form.actualStartDate) }}
+    {{ form_row(form.status) }}
+    {{ form_row(form.responsible) }}
+    {{ form_row(form.previousTask) }}
+    {{ form_row(form.requirements) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}
