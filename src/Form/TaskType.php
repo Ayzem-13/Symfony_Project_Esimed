@@ -5,13 +5,14 @@ namespace App\Form;
 use App\Entity\Task;
 use App\Entity\User;
 use App\Entity\Requirement;
+use App\Enum\TaskStatus;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -40,13 +41,9 @@ class TaskType extends AbstractType
                 'required' => false,
                 'attr' => ['class' => 'form-control'],
             ])
-            ->add('status', ChoiceType::class, [
-                'choices' => [
-                    'Pending' => 'pending',
-                    'In Progress' => 'in_progress',
-                    'Completed' => 'completed',
-                    'Blocked' => 'blocked',
-                ],
+            ->add('status', EnumType::class, [
+                'class' => TaskStatus::class,
+                'choice_label' => fn(TaskStatus $status) => $status->getLabel(),
                 'attr' => ['class' => 'form-control'],
             ])
             ->add('responsible', EntityType::class, [

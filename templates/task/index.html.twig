@@ -26,7 +26,27 @@
         {% for task in tasks %}
             <tr>
                 <td>{{ task.label }}</td>
-                <td>{{ task.status }}</td>
+                <td>
+                {# Check if the user is logged in to allow status change #}
+                    {% if app.user %}
+                        <form action="{{ path('app_task_change_status', {'id': milestone.id, 'task': task.id}) }}" method="post">
+                            <label>
+                                <select name="status" onchange="this.form.submit()">
+                                    {% for status in statuses %}
+                                        <option value="{{ status.value }}"
+                                                {% if status == task.status %}
+                                                    selected
+                                            {% endif %}>
+                                            {{ status.label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                        </form>
+                    {% else %}
+                        {{ task.status.label }}
+                    {% endif %}
+                </td>
                 <td>{{ task.workloadDays }}</td>
                 <td>{{ task.plannedStartDate|date('Y-m-d') }}</td>
                 <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'N/A' }}</td>

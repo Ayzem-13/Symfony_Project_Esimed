@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Milestone;
 use App\Entity\Task;
+use App\Enum\TaskStatus;
 use App\Form\TaskType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,6 +24,7 @@ final class TaskController extends AbstractController
         return $this->render('task/index.html.twig', [
             'milestone' => $milestone,
             'tasks' => $tasks,
+            'statuses' => TaskStatus::cases(),
         ]);
     }
 
@@ -60,6 +62,7 @@ final class TaskController extends AbstractController
         return $this->render('task/show.html.twig', [
             'milestone' => $milestone,
             'task' => $task,
+            'statuses' => TaskStatus::cases(),
         ]);
     }
 
@@ -99,6 +102,27 @@ final class TaskController extends AbstractController
             $entityManager->remove($task);
             $entityManager->flush();
         }
+
+        return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/{task}/status', name: 'app_task_change_status', methods: ['POST'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function changeStatus(Request $request, Milestone $milestone, Task $task, EntityManagerInterface $entityManager): Response
+    {
+        if ($task->getMilestone() !== $milestone) {
+            throw $this->createNotFoundException('Task not found in this milestone');
+        }
+
+        $statusValue = $request->getPayload()->getString('status');
+        $status = TaskStatus::tryFrom($statusValue);
+
+        if ($status === null) {
+            return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()]);
+        }
+
+        $task->setStatus($status);
+        $entityManager->flush();
 
         return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()], Response::HTTP_SEE_OTHER);
     }

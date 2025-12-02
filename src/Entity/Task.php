@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\TaskStatus;
 use App\Repository\TaskRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -35,8 +36,8 @@ class Task
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $actualStartDate = null;
 
-    #[ORM\Column(length: 50)]
-    private ?string $status = null;
+    #[ORM\Column(length: 50, enumType: TaskStatus::class)]
+    private ?TaskStatus $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
     #[ORM\JoinColumn(nullable: false)]
@@ -132,14 +133,19 @@ class Task
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): ?TaskStatus
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(TaskStatus $status): static
     {
         $this->status = $status;
+
+        // If status changes to in_progress and there is no actual start date, record it
+        if ($status === TaskStatus::IN_PROGRESS && $this->actualStartDate === null) {
+            $this->actualStartDate = new \DateTimeImmutable();
+        }
 
         return $this;
     }

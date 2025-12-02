@@ -29,7 +29,27 @@
             </tr>
             <tr>
                 <th>Status</th>
-                <td>{{ task.status }}</td>
+                <td>
+                {# Check if the user is logged in to allow status change #}
+                    {% if app.user %}
+                        <form action="{{ path('app_task_change_status', {'id': milestone.id, 'task': task.id}) }}" method="post">
+                            <label>
+                                <select name="status" onchange="this.form.submit()">
+                                    {% for status in statuses %}
+                                        <option value="{{ status.value }}"
+                                                {% if status == task.status %}
+                                                    selected
+                                                {% endif %}>
+                                            {{ status.label }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                        </form>
+                    {% else %}
+                        {{ task.status.label }}
+                    {% endif %}
+                </td>
             </tr>
             <tr>
                 <th>Responsible</th>
