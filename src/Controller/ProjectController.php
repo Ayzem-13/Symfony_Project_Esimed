@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
-
+use Symfony\Component\Form\FormError;
 #[Route('/project')]
 final class ProjectController extends AbstractController
 {
@@ -36,6 +36,15 @@ final class ProjectController extends AbstractController
             $project->setCreatedAt(new \DateTimeImmutable());
             $project->setUpdatedAt(new \DateTimeImmutable());
             $project->computeSlug($slugger);
+
+            // Check if the slug is reserved
+            if (in_array($project->getSlug(), Project::RESERVED_SLUGS, true)) {
+                    $form->get('name')->addError(new FormError('This name generates a reserved URL and cannot be used.'));
+                return $this->render('project/new.html.twig', [
+                    'project' => $project,
+                    'form' => $form,
+                ]);
+            }
 
             $entityManager->persist($project);
             $entityManager->flush();
@@ -79,6 +88,15 @@ final class ProjectController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $project->setUpdatedAt(new \DateTimeImmutable());
             $project->computeSlug($slugger);
+
+            // Check if the slug is reserved
+            if (in_array($project->getSlug(), Project::RESERVED_SLUGS, true)) {
+                $form->get('name')->addError(new FormError('This name generates a reserved URL and cannot be used.'));
+                return $this->render('project/edit.html.twig', [
+                    'project' => $project,
+                    'form' => $form,
+                ]);
+            }
 
             $entityManager->flush();
 

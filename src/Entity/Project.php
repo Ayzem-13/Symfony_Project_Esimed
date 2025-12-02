@@ -16,6 +16,8 @@ use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 #[UniqueEntity('slug')]
 class Project
 {
+    public const RESERVED_SLUGS = ['new', 'edit', 'delete', 'index'];
+
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
