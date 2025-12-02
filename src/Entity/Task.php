@@ -133,13 +133,17 @@ class Task
         return $this;
     }
 
-    public function getStatus(): ?TaskStatus
+    public function getStatus(): ?string
     {
-        return $this->status;
+        return $this->status?->value;
     }
 
-    public function setStatus(TaskStatus $status): static
+    public function setStatus(string|TaskStatus $status): static
     {
+        if (is_string($status)) {
+            $status = TaskStatus::from($status);
+        }
+
         $this->status = $status;
 
         // If status changes to in_progress and there is no actual start date, record it
@@ -148,6 +152,11 @@ class Task
         }
 
         return $this;
+    }
+
+    public function getStatusEnum(): ?TaskStatus
+    {
+        return $this->status;
     }
 
     public function getMilestone(): ?Milestone

@@ -12,19 +12,20 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Workflow\WorkflowInterface;
 
 #[Route('/milestone/{id}/task')]
 final class TaskController extends AbstractController
 {
     #[Route('', name: 'app_task_index', methods: ['GET'])]
-    public function index(Milestone $milestone): Response
+    public function index(Milestone $milestone, WorkflowInterface $taskStatusStateMachine): Response
     {
         $tasks = $milestone->getTasks();
 
         return $this->render('task/index.html.twig', [
             'milestone' => $milestone,
             'tasks' => $tasks,
-            'statuses' => TaskStatus::cases(),
+            'workflow' => $taskStatusStateMachine,
         ]);
     }
 
@@ -53,7 +54,7 @@ final class TaskController extends AbstractController
     }
 
     #[Route('/{task}', name: 'app_task_show', methods: ['GET'])]
-    public function show(Milestone $milestone, Task $task): Response
+    public function show(Milestone $milestone, Task $task, WorkflowInterface $taskStatusStateMachine): Response
     {
         if ($task->getMilestone() !== $milestone) {
             throw $this->createNotFoundException('Task not found in this milestone');
@@ -62,7 +63,7 @@ final class TaskController extends AbstractController
         return $this->render('task/show.html.twig', [
             'milestone' => $milestone,
             'task' => $task,
-            'statuses' => TaskStatus::cases(),
+            'workflow' => $taskStatusStateMachine,
         ]);
     }
 
@@ -106,23 +107,18 @@ final class TaskController extends AbstractController
         return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/{task}/status', name: 'app_task_change_status', methods: ['POST'])]
+    #[Route('/{task}/transition/{transition}', name: 'app_task_transition', methods: ['POST'])]
     #[IsGranted('IS_AUTHENTICATED')]
-    public function changeStatus(Request $request, Milestone $milestone, Task $task, EntityManagerInterface $entityManager): Response
+    public function transition(Milestone $milestone, Task $task, string $transition, WorkflowInterface $taskStatusStateMachine, EntityManagerInterface $entityManager): Response
     {
         if ($task->getMilestone() !== $milestone) {
             throw $this->createNotFoundException('Task not found in this milestone');
         }
 
-        $statusValue = $request->getPayload()->getString('status');
-        $status = TaskStatus::tryFrom($statusValue);
-
-        if ($status === null) {
-            return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()]);
+        if ($taskStatusStateMachine->can($task, $transition)) {
+            $taskStatusStateMachine->apply($task, $transition);
+            $entityManager->flush();
         }
-
-        $task->setStatus($status);
-        $entityManager->flush();
 
         return $this->redirectToRoute('app_task_index', ['id' => $milestone->getId()], Response::HTTP_SEE_OTHER);
     }

@@ -1,0 +1,21 @@
+framework:
+    workflows:
+        task_status:
+            type: 'state_machine'
+            marking_store:
+                type: 'method'
+                property: 'status'
+            supports:
+                - App\Entity\Task
+            initial_marking: pending
+            places:
+                - pending
+                - in_progress
+                - completed
+            transitions:
+                start:
+                    from: pending
+                    to: in_progress
+                complete:
+                    from: in_progress
+                    to: completed

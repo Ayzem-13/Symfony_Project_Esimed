@@ -27,24 +27,18 @@
             <tr>
                 <td>{{ task.label }}</td>
                 <td>
-                {# Check if the user is logged in to allow status change #}
-                    {% if app.user %}
-                        <form action="{{ path('app_task_change_status', {'id': milestone.id, 'task': task.id}) }}" method="post">
-                            <label>
-                                <select name="status" onchange="this.form.submit()">
-                                    {% for status in statuses %}
-                                        <option value="{{ status.value }}"
-                                                {% if status == task.status %}
-                                                    selected
-                                            {% endif %}>
-                                            {{ status.label }}
-                                        </option>
-                                    {% endfor %}
-                                </select>
-                            </label>
+                    {% set transitions = workflow.getEnabledTransitions(task) %}
+                    {% if app.user and transitions|length > 0 %}
+                        <form action="{{ path('app_task_transition', {'id': milestone.id, 'task': task.id, 'transition': '__TRANSITION__'}) }}" method="post" style="display: inline;" id="form-{{ task.id }}">
+                            <select name="transition" onchange="this.form.action = this.form.action.replace('__TRANSITION__', this.value); this.form.submit();">
+                                <option value="">{{ task.status }}</option>
+                                {% for transition in transitions %}
+                                    <option value="{{ transition.name }}">{{ transition.name }}</option>
+                                {% endfor %}
+                            </select>
                         </form>
                     {% else %}
-                        {{ task.status.label }}
+                        {{ task.status }}
                     {% endif %}
                 </td>
                 <td>{{ task.workloadDays }}</td>

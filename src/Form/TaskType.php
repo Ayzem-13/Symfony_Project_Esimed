@@ -12,7 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
-use Symfony\Component\Form\Extension\Core\Type\EnumType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -41,9 +41,12 @@ class TaskType extends AbstractType
                 'required' => false,
                 'attr' => ['class' => 'form-control'],
             ])
-            ->add('status', EnumType::class, [
-                'class' => TaskStatus::class,
-                'choice_label' => fn(TaskStatus $status) => $status->getLabel(),
+            ->add('status', ChoiceType::class, [
+                'choices' => [
+                    TaskStatus::PENDING->getLabel() => TaskStatus::PENDING->value,
+                    TaskStatus::IN_PROGRESS->getLabel() => TaskStatus::IN_PROGRESS->value,
+                    TaskStatus::COMPLETED->getLabel() => TaskStatus::COMPLETED->value,
+                ],
                 'attr' => ['class' => 'form-control'],
             ])
             ->add('responsible', EntityType::class, [
