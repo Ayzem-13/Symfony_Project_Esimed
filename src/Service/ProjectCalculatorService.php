@@ -19,16 +19,22 @@ class ProjectCalculatorService
             return 0.0;
         }
 
-        $totalProgress = 0;
+        $completedMilestonesCount = 0;
+        $currentMilestoneProgress = 0.0;
+        $hasCurrentMilestone = false;
+
         foreach ($milestones as $milestone) {
             $milestoneProgress = $this->milestoneCalculator->getProgress($milestone);
 
             if ($milestoneProgress === 100.0) {
-                $totalProgress += 100;
-            } else {
-                $totalProgress += $milestoneProgress;
+                $completedMilestonesCount++;
+            } elseif (!$hasCurrentMilestone && $milestoneProgress > 0.0) {
+                $currentMilestoneProgress = $milestoneProgress;
+                $hasCurrentMilestone = true;
             }
         }
+
+        $totalProgress = ($completedMilestonesCount * 100) + $currentMilestoneProgress;
 
         return $totalProgress / $milestones->count();
     }
