@@ -6,8 +6,17 @@ use App\Entity\Milestone;
 use App\Entity\Task;
 use App\Enum\TaskStatus;
 
+/**
+ * Service to calculate milestone progress and theoretical end date.
+ */
 class MilestoneCalculatorService
 {
+    /**
+     * Calculate the progress of a milestone as a percentage.
+     * - PENDING task = 0%
+     * - IN_PROGRESS task = 50%
+     * - COMPLETED task = 100%
+     */
     public function getProgress(Milestone $milestone): float
     {
         $tasks = $milestone->getTasks();
@@ -30,6 +39,10 @@ class MilestoneCalculatorService
         return $totalProgress / $tasks->count();
     }
 
+    /**
+     * Calculate the theoretical end date of a milestone.
+     * Based on the task that finishes last, considering workload and start date.
+     */
     public function getTheoreticalEndDate(Milestone $milestone): ?\DateTimeImmutable
     {
         $tasks = $milestone->getTasks();
@@ -55,6 +68,9 @@ class MilestoneCalculatorService
         return $latestEndDate;
     }
 
+    /**
+     * Calculate the end date of a task (start date + workload days).
+     */
     private function calculateTaskEndDate(Task $task): ?\DateTimeImmutable
     {
         $startDate = $this->getTaskStartDate($task);
@@ -71,10 +87,14 @@ class MilestoneCalculatorService
         return $startDate->modify("+{$workloadDays} days");
     }
 
+    /**
+     * Get the start date of a task.
+     * Priority: previous task end date > actual start date > planned start date.
+     */
     private function getTaskStartDate(Task $task): ?\DateTimeImmutable
     {
+        // If task has a previous task, start after it ends
         $previousTask = $task->getPreviousTask();
-
         if ($previousTask !== null) {
             $previousEndDate = $this->calculateTaskEndDate($previousTask);
             if ($previousEndDate !== null) {
@@ -82,10 +102,12 @@ class MilestoneCalculatorService
             }
         }
 
+        // Use actual start date if task has started
         if ($task->getActualStartDate() !== null) {
             return $task->getActualStartDate();
         }
 
+        // Otherwise use planned start date
         return $task->getPlannedStartDate();
     }
 }
