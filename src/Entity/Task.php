@@ -48,12 +48,13 @@ class Task
     private ?User $responsible = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'nextTasks')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?self $previousTask = null;
 
     /**
      * @var Collection<int, self>
      */
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'previousTask', cascade: ['remove'])]
+    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'previousTask')]
     private Collection $nextTasks;
 
     /**
