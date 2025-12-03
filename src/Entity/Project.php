@@ -37,19 +37,19 @@ class Project
     private ?\DateTimeImmutable $updatedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'projects')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?User $responsible = null;
 
     /**
      * @var Collection<int, Requirement>
      */
-    #[ORM\OneToMany(targetEntity: Requirement::class, mappedBy: 'project')]
+    #[ORM\OneToMany(targetEntity: Requirement::class, mappedBy: 'project', cascade: ['remove'], orphanRemoval: true)]
     private Collection $requirements;
 
     /**
      * @var Collection<int, Milestone>
      */
-    #[ORM\OneToMany(targetEntity: Milestone::class, mappedBy: 'project')]
+    #[ORM\OneToMany(targetEntity: Milestone::class, mappedBy: 'project', cascade: ['remove'], orphanRemoval: true)]
     private Collection $milestones;
 
     public function __construct()

@@ -33,13 +33,13 @@ class Milestone
     private ?Project $project = null;
 
     #[ORM\ManyToOne(inversedBy: 'milestones')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: true)]
     private ?User $responsible = null;
 
     /**
      * @var Collection<int, Task>
      */
-    #[ORM\OneToMany(targetEntity: Task::class, mappedBy: 'milestone')]
+    #[ORM\OneToMany(targetEntity: Task::class, mappedBy: 'milestone', cascade: ['remove'], orphanRemoval: true)]
     private Collection $tasks;
 
     public function __construct()
