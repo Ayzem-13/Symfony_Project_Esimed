@@ -5,10 +5,9 @@ namespace App\Service;
 use App\Entity\Milestone;
 use App\Enum\TaskStatus;
 
-class CalculatorService
+class MilestoneCalculatorService
 {
-
-    public function getMilestoneProgress(Milestone $milestone): float
+    public function getProgress(Milestone $milestone): float
     {
         $tasks = $milestone->getTasks();
 
