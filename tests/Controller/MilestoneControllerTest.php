@@ -81,10 +81,6 @@ final class MilestoneControllerTest extends WebTestCase
         $project = $projectRepository->findOneBy([]);
         $milestone = $project->getMilestones()->first();
 
-        if (!$milestone) {
-            self::markTestSkipped('No milestone found in database');
-        }
-
         $this->client->request('GET', '/project/' . $project->getSlug() . '/milestone/' . $milestone->getId() . '/edit');
         self::assertResponseIsSuccessful();
 
@@ -104,10 +100,6 @@ final class MilestoneControllerTest extends WebTestCase
         $projectRepository = static::getContainer()->get(ProjectRepository::class);
         $project = $projectRepository->findOneBy([]);
         $milestone = $project->getMilestones()->first();
-
-        if (!$milestone) {
-            self::markTestSkipped('No milestone found in database');
-        }
 
         $this->client->request('GET', '/project/' . $project->getSlug() . '/milestone/' . $milestone->getId());
         $this->client->submitForm('Delete', []);

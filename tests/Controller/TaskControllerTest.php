@@ -23,10 +23,6 @@ final class TaskControllerTest extends WebTestCase
         $milestoneRepository = static::getContainer()->get(MilestoneRepository::class);
         $milestone = $milestoneRepository->findOneBy([]);
 
-        if (!$milestone) {
-            self::markTestSkipped('No milestone found in database');
-        }
-
         $this->client->request('GET', '/milestone/' . $milestone->getId() . '/task');
 
         self::assertResponseIsSuccessful();
@@ -49,10 +45,6 @@ final class TaskControllerTest extends WebTestCase
         $milestoneRepository = static::getContainer()->get(MilestoneRepository::class);
         $milestone = $milestoneRepository->findOneBy([]);
 
-        if (!$milestone) {
-            self::markTestSkipped('No milestone found in database');
-        }
-
         $this->client->request('GET', '/milestone/' . $milestone->getId() . '/task/00000000-0000-0000-0000-000000000000/edit');
 
         self::assertResponseStatusCodeSame(404);
@@ -66,10 +58,6 @@ final class TaskControllerTest extends WebTestCase
 
         $milestoneRepository = static::getContainer()->get(MilestoneRepository::class);
         $milestone = $milestoneRepository->findOneBy([]);
-
-        if (!$milestone) {
-            self::markTestSkipped('No milestone found in database');
-        }
 
         $this->client->request('GET', '/milestone/' . $milestone->getId() . '/task/new');
         self::assertResponseIsSuccessful();
@@ -94,10 +82,6 @@ final class TaskControllerTest extends WebTestCase
         $taskRepository = static::getContainer()->get(TaskRepository::class);
         $task = $taskRepository->findOneBy([]);
 
-        if (!$task) {
-            self::markTestSkipped('No task found in database');
-        }
-
         $milestone = $task->getMilestone();
 
         $this->client->request('GET', '/milestone/' . $milestone->getId() . '/task/' . $task->getId() . '/edit');
@@ -119,10 +103,6 @@ final class TaskControllerTest extends WebTestCase
         $taskRepository = static::getContainer()->get(TaskRepository::class);
         $task = $taskRepository->findOneBy(['status' => TaskStatus::PENDING]);
 
-        if (!$task) {
-            self::markTestSkipped('No pending task found in database');
-        }
-
         $milestone = $task->getMilestone();
         $this->client->request('POST', '/milestone/' . $milestone->getId() . '/task/' . $task->getId() . '/transition/start');
         self::assertResponseRedirects('/milestone/' . $milestone->getId() . '/task');
@@ -136,10 +116,6 @@ final class TaskControllerTest extends WebTestCase
 
         $taskRepository = static::getContainer()->get(TaskRepository::class);
         $task = $taskRepository->findOneBy([]);
-
-        if (!$task) {
-            self::markTestSkipped('No task found in database');
-        }
 
         $milestone = $task->getMilestone();
 

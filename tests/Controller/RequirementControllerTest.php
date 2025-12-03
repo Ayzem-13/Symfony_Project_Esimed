@@ -79,10 +79,6 @@ final class RequirementControllerTest extends WebTestCase
         $project = $projectRepository->findOneBy([]);
         $requirement = $project->getRequirements()->first();
 
-        if (!$requirement) {
-            self::markTestSkipped('No requirement found in database');
-        }
-
         $this->client->request('GET', '/project/' . $project->getSlug() . '/requirement/' . $requirement->getId() . '/edit');
         self::assertResponseIsSuccessful();
 
@@ -102,10 +98,6 @@ final class RequirementControllerTest extends WebTestCase
         $projectRepository = static::getContainer()->get(ProjectRepository::class);
         $project = $projectRepository->findOneBy([]);
         $requirement = $project->getRequirements()->first();
-
-        if (!$requirement) {
-            self::markTestSkipped('No requirement found in database');
-        }
 
         $this->client->request('GET', '/project/' . $project->getSlug() . '/requirement/' . $requirement->getId());
         $this->client->submitForm('Delete', []);
