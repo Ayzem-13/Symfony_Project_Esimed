@@ -11,6 +11,37 @@ class ProjectCalculatorService
     ) {
     }
 
+    public function getTheoreticalEndDate(Project $project): ?\DateTimeImmutable
+    {
+        $milestones = $project->getMilestones();
+
+        if ($milestones->isEmpty()) {
+            return null;
+        }
+
+        $lastMilestone = null;
+        foreach ($milestones as $milestone) {
+            if ($lastMilestone === null || $milestone->getPlannedDeliveryDate() > $lastMilestone->getPlannedDeliveryDate()) {
+                $lastMilestone = $milestone;
+            }
+        }
+
+        $endDate = $this->milestoneCalculator->getTheoreticalEndDate($lastMilestone);
+        if ($endDate === null) {
+            return null;
+        }
+
+        $offsetDays = 0;
+        foreach ($milestones as $milestone) {
+            if ($milestone->getActualDeliveryDate() !== null) {
+                $diff = $milestone->getPlannedDeliveryDate()->diff($milestone->getActualDeliveryDate());
+                $offsetDays += (int) $diff->format('%r%a');
+            }
+        }
+
+        return $offsetDays !== 0 ? $endDate->modify("{$offsetDays} days") : $endDate;
+    }
+
     public function getProgress(Project $project): float
     {
         $milestones = $project->getMilestones();
