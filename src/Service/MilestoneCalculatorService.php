@@ -54,7 +54,7 @@ class MilestoneCalculatorService
         $latestEndDate = null;
 
         foreach ($tasks as $task) {
-            $taskEndDate = $this->calculateTaskEndDate($task);
+            $taskEndDate = $this->calculateTaskEndDate($task, []);
 
             if ($taskEndDate === null) {
                 continue;
@@ -71,9 +71,17 @@ class MilestoneCalculatorService
     /**
      * Calculate the end date of a task (start date + workload days).
      */
-    private function calculateTaskEndDate(Task $task): ?\DateTimeImmutable
+    private function calculateTaskEndDate(Task $task, array $visited): ?\DateTimeImmutable
     {
-        $startDate = $this->getTaskStartDate($task);
+        $taskObjectId = spl_object_id($task);
+
+        
+        if (isset($visited[$taskObjectId])) {
+            return null;
+        }
+        $visited[$taskObjectId] = true;
+
+        $startDate = $this->getTaskStartDate($task, $visited);
 
         if ($startDate === null) {
             return null;
@@ -91,12 +99,12 @@ class MilestoneCalculatorService
      * Get the start date of a task.
      * Priority: previous task end date > actual start date > planned start date.
      */
-    private function getTaskStartDate(Task $task): ?\DateTimeImmutable
+    private function getTaskStartDate(Task $task, array $visited): ?\DateTimeImmutable
     {
         // If task has a previous task, start after it ends
         $previousTask = $task->getPreviousTask();
         if ($previousTask !== null) {
-            $previousEndDate = $this->calculateTaskEndDate($previousTask);
+            $previousEndDate = $this->calculateTaskEndDate($previousTask, $visited);
             if ($previousEndDate !== null) {
                 return $previousEndDate;
             }

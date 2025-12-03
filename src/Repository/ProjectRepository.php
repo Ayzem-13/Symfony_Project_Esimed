@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Project;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +17,27 @@ class ProjectRepository extends ServiceEntityRepository
         parent::__construct($registry, Project::class);
     }
 
-    //    /**
-    //     * @return Project[] Returns an array of Project objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Project
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * Find all projects where the user is involved (responsible, milestone responsible, or task responsible).
+     * Eager load all related entities to avoid N+1 queries.
+     *
+     * @return Project[]
+     */
+    public function findProjectsForUser(User $user): array
+    {
+        return $this->createQueryBuilder('p')
+            ->distinct()
+            ->leftJoin('p.milestones', 'm')
+            ->addSelect('m')
+            ->leftJoin('m.tasks', 't')
+            ->addSelect('t')
+            ->leftJoin('p.requirements', 'r')
+            ->addSelect('r')
+            ->where('p.responsible = :user')
+            ->orWhere('m.responsible = :user')
+            ->orWhere('t.responsible = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+    }
 }

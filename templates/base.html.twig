@@ -13,7 +13,9 @@
     </head>
     <body>
         <nav>
+            <a href="{{ path('app_project_index') }}">Projects</a>
             {% if app.user %}
+                <a href="{{ path('app_dashboard') }}">Dashboard</a>
                 <span>Welcome {{ app.user.firstName }} {{ app.user.lastName }}</span>
                 <a href="{{ path('app_logout') }}">Logout</a>
             {% else %}

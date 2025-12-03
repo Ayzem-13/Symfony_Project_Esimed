@@ -40,7 +40,7 @@ class ProjectCalculatorService
             return null;
         }
 
-        // Calculate total offset from completed milestones (actual - planned)
+        // Calculate total offset from completed milestones
         $offsetDays = 0;
         foreach ($milestones as $milestone) {
             if ($milestone->getActualDeliveryDate() !== null) {

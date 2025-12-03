@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<h1>Dashboard - {{ app.user.firstName }} {{ app.user.lastName }}</h1>
+
+<h2>My Projects Summary</h2>
+
+{% if projectsData %}
+    <table>
+        <thead>
+            <tr>
+                <th>Project</th>
+                <th>Progress</th>
+                <th>Coverage Rate</th>
+                <th>Theoretical End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for data in projectsData %}
+            <tr>
+                <td><strong>{{ data.project.name }}</strong></td>
+                <td>{{ data.progress|number_format(1) }}%</td>
+                <td>{{ data.coverage|number_format(1) }}%</td>
+                <td>
+                    {% if data.theoreticalEndDate %}
+                        {{ data.theoreticalEndDate|date('Y-m-d') }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_project_show', {'slug': data.project.slug}) }}">View</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Monthly Planning</h2>
+
+    {% if calendarEvents|default([]) is not empty %}
+        {% set currentMonth = null %}
+        {% for event in calendarEvents %}
+            {% set eventMonth = event.date|date('Y-m') %}
+            {% if currentMonth != eventMonth %}
+                {% if currentMonth is not null %}
+                    </tbody>
+                    </table>
+                {% endif %}
+                {% set currentMonth = eventMonth %}
+                <h3>{{ event.date|date('F Y') }}</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Label</th>
+                            <th>Project</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            {% endif %}
+            <tr>
+                <td>{{ event.date|date('Y-m-d') }}</td>
+                <td>
+                    {% if event.type == 'planned' %}
+                        <span style="color: blue;">Planned</span>
+                    {% elseif event.type == 'actual' %}
+                        <span style="color: green;">Actual</span>
+                    {% elseif event.type == 'theoretical' %}
+                        <span style="color: orange;">Theoretical</span>
+                    {% endif %}
+                </td>
+                <td>{{ event.label }}</td>
+                <td>{{ event.project }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+
+        <p><strong>Legend:</strong>
+            <span style="color: blue;">Planned</span> |
+            <span style="color: green;">Actual</span> |
+            <span style="color: orange;">Theoretical</span>
+        </p>
+    {% else %}
+        <p>No events to display.</p>
+    {% endif %}
+{% else %}
+    <p>You are not involved in any projects yet.</p>
+{% endif %}
+
+<a href="{{ path('app_project_index') }}">← Back to all projects</a>
+{% endblock %}
