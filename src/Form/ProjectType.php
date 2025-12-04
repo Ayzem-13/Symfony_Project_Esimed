@@ -17,7 +17,9 @@ class ProjectType extends AbstractType
             ->add('name')
             ->add('responsible', EntityType::class, [
                 'class' => User::class,
-                'choice_label' => 'email',
+                'choice_label' => fn(User $user) => $user->getEmail() . ' (' . $user->getFirstName() . ' ' . $user->getLastName() . ')',
+                'placeholder' => 'Select a user',
+                'autocomplete' => true,
             ])
         ;
     }

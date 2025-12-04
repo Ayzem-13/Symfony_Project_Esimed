@@ -75,7 +75,7 @@ class MilestoneCalculatorService
     {
         $taskObjectId = spl_object_id($task);
 
-        
+
         if (isset($visited[$taskObjectId])) {
             return null;
         }

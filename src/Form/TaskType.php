@@ -20,6 +20,21 @@ class TaskType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        /** @var Task|null $task */
+        $task = $builder->getData();
+
+        // Collect IDs to exclude
+        $excludedTaskIds = [];
+        if ($task && $task->getId()) {
+            $excludedTaskIds = $this->collectExcludedTaskIds($task);
+        }
+
+        // Get the milestone ID
+        $milestoneId = null;
+        if ($task && $task->getMilestone()) {
+            $milestoneId = (string) $task->getMilestone()->getId();
+        }
+
         $builder
             ->add('label', TextType::class, [
                 'attr' => ['class' => 'form-control'],
@@ -52,19 +67,21 @@ class TaskType extends AbstractType
             ->add('responsible', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => fn(User $user) => $user->getEmail() . ' (' . $user->getFirstName() . ' ' . $user->getLastName() . ')',
+                'placeholder' => 'Select a user',
                 'autocomplete' => true,
                 'attr' => ['class' => 'form-control'],
             ])
-            ->add('previousTask', EntityType::class, [
-                'class' => Task::class,
-                'choice_label' => 'label',
+            ->add('previousTask', TaskAutocompleteField::class, [
                 'required' => false,
-                'autocomplete' => true,
-                'attr' => ['class' => 'form-control'],
+                'extra_options' => [
+                    'excluded_tasks' => $excludedTaskIds,
+                    'milestone_id' => $milestoneId,
+                ],
             ])
             ->add('requirements', EntityType::class, [
                 'class' => Requirement::class,
                 'choice_label' => fn(Requirement $req) => substr($req->getDescription(), 0, 100) . (strlen($req->getDescription()) > 100 ? '...' : ''),
+                'placeholder' => 'Select requirements',
                 'multiple' => true,
                 'autocomplete' => true,
                 'attr' => ['class' => 'form-control'],
@@ -77,5 +94,21 @@ class TaskType extends AbstractType
         $resolver->setDefaults([
             'data_class' => Task::class,
         ]);
+    }
+
+    /**
+     * Recursively collects IDs of the task and all its children (nextTasks).
+     *
+     * @return string[]
+     */
+    private function collectExcludedTaskIds(Task $task): array
+    {
+        $ids = [(string) $task->getId()];
+
+        foreach ($task->getNextTasks() as $childTask) {
+            $ids = array_merge($ids, $this->collectExcludedTaskIds($childTask));
+        }
+
+        return $ids;
     }
 }
