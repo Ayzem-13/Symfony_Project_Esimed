@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Congratulations {{ responsible.firstName }} {{ responsible.lastName }}!</h1>
+
+    <p>The following task has been completed:</p>
+
+    <h2>{{ task.label }}</h2>
+    <p><strong>Milestone:</strong> {{ task.milestone.label }}</p>
+    <p><strong>Project:</strong> {{ task.milestone.project.name }}</p>
+
+    <hr>
+    <p>This is an automated message from Project Manager.</p>
+</body>
+</html>
