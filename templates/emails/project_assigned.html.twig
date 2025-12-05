@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Hello {{ responsible.firstName }} {{ responsible.lastName }},</h1>
+
+    <p>You have been assigned as the responsible for the following project:</p>
+
+    <h2>{{ project.name }}</h2>
+    <p><strong>Created:</strong> {{ project.createdAt|date('d/m/Y H:i') }}</p>
+
+    <p>Please log in to the application to view the project details and start managing it.</p>
+
+    <hr>
+    <p>This is an automated message from Project Manager.</p>
+</body>
+</html>
