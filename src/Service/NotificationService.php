@@ -2,6 +2,7 @@
 
 namespace App\Service;
 
+use App\Entity\Milestone;
 use App\Entity\Project;
 use App\Entity\User;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
@@ -22,6 +23,39 @@ class NotificationService
             ->htmlTemplate('emails/project_assigned.html.twig')
             ->context([
                 'project' => $project,
+                'responsible' => $responsible,
+            ]);
+
+        $this->mailer->send($email);
+    }
+
+    public function notifyMilestoneAssigned(Milestone $milestone, User $responsible): void
+    {
+        $email = (new TemplatedEmail())
+            ->to($responsible->getEmail())
+            ->subject('You have been assigned to a milestone: ' . $milestone->getLabel())
+            ->htmlTemplate('emails/milestone_assigned.html.twig')
+            ->context([
+                'milestone' => $milestone,
+                'responsible' => $responsible,
+            ]);
+
+        $this->mailer->send($email);
+    }
+
+    public function notifyMilestoneCompleted(Milestone $milestone): void
+    {
+        $responsible = $milestone->getResponsible();
+        if (!$responsible) {
+            return;
+        }
+
+        $email = (new TemplatedEmail())
+            ->to($responsible->getEmail())
+            ->subject('Milestone completed: ' . $milestone->getLabel())
+            ->htmlTemplate('emails/milestone_completed.html.twig')
+            ->context([
+                'milestone' => $milestone,
                 'responsible' => $responsible,
             ]);
 

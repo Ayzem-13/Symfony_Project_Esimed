@@ -16,7 +16,7 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 #[AsEntityListener(event: Events::postUpdate, entity: Project::class)]
 final class ProjectEntityListener
 {
-    private ?object $originalResponsible = null;
+    private array $changes = [];
 
     public function __construct(
         private SluggerInterface $slugger,
@@ -41,19 +41,27 @@ final class ProjectEntityListener
     {
         $project->computeSlug($this->slugger);
 
+        $id = (string) $project->getId();
+        $this->changes[$id] = ['responsibleChanged' => false];
+
         if ($event->hasChangedField('responsible')) {
-            $this->originalResponsible = $event->getOldValue('responsible');
+            $this->changes[$id]['responsibleChanged'] = true;
         }
     }
 
     public function postUpdate(Project $project, LifecycleEventArgs $event): void
     {
+        $id = (string) $project->getId();
+        if (!isset($this->changes[$id])) {
+            return;
+        }
+
         $responsible = $project->getResponsible();
 
-        if ($responsible && $responsible !== $this->originalResponsible) {
+        if ($this->changes[$id]['responsibleChanged'] && $responsible) {
             $this->notificationService->notifyProjectAssigned($project, $responsible);
         }
 
-        $this->originalResponsible = null;
+        unset($this->changes[$id]);
     }
 }
