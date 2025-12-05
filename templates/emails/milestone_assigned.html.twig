@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Hello {{ responsible.firstName }} {{ responsible.lastName }},</h1>
+
+    <p>You have been assigned as the responsible for the following milestone:</p>
+
+    <h2>{{ milestone.label }}</h2>
+    <p><strong>Project:</strong> {{ milestone.project.name }}</p>
+    <p><strong>Planned delivery:</strong> {{ milestone.plannedDeliveryDate|date('d/m/Y') }}</p>
+
+    <p>Please log in to the application to view the milestone details.</p>
+
+    <hr>
+    <p>This is an automated message from Project Manager.</p>
+</body>
+</html>
