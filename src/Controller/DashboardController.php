@@ -31,7 +31,6 @@ final class DashboardController extends AbstractController
             throw $this->createAccessDeniedException('Invalid user type.');
         }
 
-        // Use optimized query with eager loading to avoid N+1 queries
         $projects = $projectRepository->findProjectsForUser($user);
 
         $projectsData = [];

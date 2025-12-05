@@ -2,6 +2,10 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use App\Repository\RequirementRepository;
 use App\Enum\RequirementType;
 use App\Enum\RequirementCategory;
@@ -9,6 +13,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
@@ -16,27 +21,50 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: RequirementRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(),
+    ],
+    normalizationContext: ['groups' => ['requirement:read']],
+)]
+
+#[ApiResource(
+    uriTemplate: '/projects/{projectId}/requirements',
+    operations: [
+        new GetCollection(),
+    ],
+    uriVariables: [
+        'projectId' => new Link(fromProperty: 'requirements', fromClass: Project::class),
+    ],
+    normalizationContext: ['groups' => ['requirement:read']],
+)]
 class Requirement
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
     #[ORM\CustomIdGenerator(class: UuidGenerator::class)]
+    #[Groups(['requirement:read'])]
     private ?Uuid $id = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(['requirement:read'])]
     private ?string $description = null;
 
     #[ORM\Column(type: 'string', enumType: RequirementType::class)]
+    #[Groups(['requirement:read'])]
     private ?RequirementType $type = null;
 
     #[ORM\Column(type: 'string', enumType: RequirementCategory::class, nullable: true)]
+    #[Groups(['requirement:read'])]
     private ?RequirementCategory $category = null;
 
     #[ORM\Column]
+    #[Groups(['requirement:read'])]
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column]
+    #[Groups(['requirement:read'])]
     private ?\DateTimeImmutable $updatedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'requirements')]

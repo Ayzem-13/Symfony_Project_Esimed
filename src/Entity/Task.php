@@ -2,41 +2,92 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Post;
 use App\Enum\TaskStatus;
 use App\Repository\TaskRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 
 #[ORM\Entity(repositoryClass: TaskRepository::class)]
+#[ApiResource(
+    operations: [
+        new Get(),
+    ],
+    normalizationContext: ['groups' => ['task:read']],
+)]
+#[ApiResource(
+    uriTemplate: '/milestones/{milestoneId}/tasks',
+    operations: [
+        new GetCollection(),
+    ],
+    uriVariables: [
+        'milestoneId' => new Link(fromProperty: 'tasks', fromClass: Milestone::class),
+    ],
+    normalizationContext: ['groups' => ['task:read']],
+)]
+#[ApiResource(
+    uriTemplate: '/tasks/{id}/start',
+    operations: [
+        new Post(
+            processor: \App\State\TaskTransitionProcessor::class,
+            defaults: ['transition' => 'start'],
+            input: false,
+        ),
+    ],
+    normalizationContext: ['groups' => ['task:read']],
+)]
+#[ApiResource(
+    uriTemplate: '/tasks/{id}/complete',
+    operations: [
+        new Post(
+            processor: \App\State\TaskTransitionProcessor::class,
+            defaults: ['transition' => 'complete'],
+            input: false,
+        ),
+    ],
+    normalizationContext: ['groups' => ['task:read']],
+)]
 class Task
 {
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
     #[ORM\CustomIdGenerator(class: UuidGenerator::class)]
+    #[Groups(['task:read'])]
     private ?Uuid $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(['task:read'])]
     private ?string $label = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(['task:read'])]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Groups(['task:read'])]
     private ?int $workloadDays = null;
 
     #[ORM\Column]
+    #[Groups(['task:read'])]
     private ?\DateTimeImmutable $plannedStartDate = null;
 
     #[ORM\Column(nullable: true)]
+    #[Groups(['task:read'])]
     private ?\DateTimeImmutable $actualStartDate = null;
 
     #[ORM\Column(length: 50, enumType: TaskStatus::class)]
+    #[Groups(['task:read'])]
     private ?TaskStatus $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
@@ -45,6 +96,7 @@ class Task
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
     #[ORM\JoinColumn(nullable: true)]
+    #[Groups(['task:read'])]
     private ?User $responsible = null;
 
     #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'nextTasks')]
