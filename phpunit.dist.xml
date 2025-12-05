@@ -20,6 +20,10 @@
     <testsuites>
         <testsuite name="Project Test Suite">
             <directory>tests</directory>
+            <exclude>tests/Api</exclude>
+        </testsuite>
+        <testsuite name="API Test Suite">
+            <directory>tests/Api</directory>
         </testsuite>
     </testsuites>
 
@@ -40,5 +44,6 @@
     </source>
 
     <extensions>
+        <bootstrap class="Zenstruck\Foundry\PHPUnit\FoundryExtension" />
     </extensions>
 </phpunit>

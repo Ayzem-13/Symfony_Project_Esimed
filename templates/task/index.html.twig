@@ -44,7 +44,7 @@
                 <td>{{ task.workloadDays }}</td>
                 <td>{{ task.plannedStartDate|date('Y-m-d') }}</td>
                 <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'N/A' }}</td>
-                <td>{{ task.responsible.email }}</td>
+                <td>{% if task.responsible %}{{ task.responsible.email }}{% else %}-{% endif %}</td>
                 <td>
                     <a href="{{ path('app_task_show', {'id': milestone.id, 'task': task.id}) }}">show</a>
                     {% if app.user %}

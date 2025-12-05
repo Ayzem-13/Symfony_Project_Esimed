@@ -47,7 +47,7 @@
             </tr>
             <tr>
                 <th>Responsible</th>
-                <td>{{ task.responsible.email }}</td>
+                <td>{% if task.responsible %}{{ task.responsible.email }}{% else %}-{% endif %}</td>
             </tr>
             <tr>
                 <th>Milestone</th>

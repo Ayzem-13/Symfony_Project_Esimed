@@ -23,7 +23,7 @@
         {% for project in projects %}
             <tr>
                 <td>{{ project.name }}</td>
-                <td>{{ project.responsible.firstName }} {{ project.responsible.lastName }}</td>
+                <td>{% if project.responsible %}{{ project.responsible.firstName }} {{ project.responsible.lastName }}{% else %}-{% endif %}</td>
                 <td>{{ project.createdAt|date('Y-m-d H:i:s')}}</td>
                 <td>
                     <a href="{{ path('app_project_show', {'slug': project.slug}) }}">show</a>

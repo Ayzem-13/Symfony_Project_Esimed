@@ -26,7 +26,7 @@
                     <td>{{ milestone.label }}</td>
                     <td>{{ milestone.plannedDeliveryDate|date('Y-m-d H:i:s') }}</td>
                     <td>{{ milestone.actualDeliveryDate ? milestone.actualDeliveryDate|date('Y-m-d H:i:s') : '' }}</td>
-                    <td>{{ milestone.responsible.email }}</td>
+                    <td>{% if milestone.responsible %}{{ milestone.responsible.email }}{% else %}-{% endif %}</td>
                     <td>
                         <a href="{{ path('app_milestone_show', {'slug': project.slug, 'id': milestone.id}) }}">show</a>
                         {% if app.user %}
