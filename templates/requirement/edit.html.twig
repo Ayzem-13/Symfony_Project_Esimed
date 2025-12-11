@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Requirement{% endblock %}
+{% block title %}{{ 'requirement.edit_title'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Edit Requirement</h1>
+    <h1>{{ 'requirement.edit_title'|trans }}</h1>
 
-    {{ include('requirement/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('requirement/_form.html.twig', {'button_label': 'general.update'|trans}) }}
 
-    <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">back to list</a>
+    <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">{{ 'general.back_to_list'|trans }}</a>
 
     {{ include('requirement/_delete_form.html.twig') }}
 {% endblock %}

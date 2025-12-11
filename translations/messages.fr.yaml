@@ -1,0 +1,160 @@
+# Navigation
+nav:
+    projects: Projets
+    dashboard: Tableau de bord
+    login: Connexion
+    logout: Déconnexion
+    welcome: Bienvenue
+
+# Général
+general:
+    create_new: Créer
+    edit: Modifier
+    show: Voir
+    delete: Supprimer
+    back_to_list: Retour à la liste
+    save: Enregistrer
+    update: Mettre à jour
+    actions: Actions
+    none: Aucun
+    not_available: N/A
+    confirm_delete: Êtes-vous sûr de vouloir supprimer cet élément ?
+
+# Projets
+project:
+    title: Projets
+    new_title: Nouveau Projet
+    edit_title: Modifier le Projet
+    create_new: Créer un nouveau projet
+    no_projects: Aucun projet trouvé.
+    name: Nom
+    responsible: Responsable
+    created_at: Créé le
+    updated_at: Modifié le
+    view_requirements: Voir les exigences
+    view_milestones: Voir les jalons
+    back_to_project: Retour au projet
+
+# Exigences
+requirement:
+    title: Exigences
+    title_for: Exigences pour %project%
+    new_title: Nouvelle Exigence
+    edit_title: Modifier l'Exigence
+    create_new: Créer une nouvelle exigence
+    no_requirements: Aucune exigence trouvée.
+    description: Description
+    type: Type
+    category: Catégorie
+    created_at: Créé le
+    updated_at: Modifié le
+
+# Jalons
+milestone:
+    title: Jalons
+    title_for: Jalons pour %project%
+    new_title: Nouveau Jalon
+    create_new_for: Créer un nouveau jalon pour %project%
+    edit_title: Modifier le Jalon
+    create_new: Créer un nouveau jalon
+    no_milestones: Aucun jalon trouvé.
+    label: Libellé
+    planned_delivery: Date de livraison prévue
+    planned_delivery_date: Date de livraison prévue
+    actual_delivery: Date de livraison réelle
+    actual_delivery_date: Date de livraison réelle
+    responsible: Responsable
+    view_tasks: Voir les tâches
+    view_requirements: Voir les exigences
+    back_to_milestones: Retour aux jalons
+
+# Tâches
+task:
+    title: Tâches
+    title_for: Tâches pour %milestone%
+    new_title: Nouvelle Tâche
+    create_new_for: Créer une nouvelle tâche pour %milestone%
+    edit_title: Modifier la Tâche
+    create_new: Créer une nouvelle tâche
+    no_tasks: Aucune tâche trouvée.
+    label: Libellé
+    description: Description
+    status: Statut
+    workload_days: Charge (jours)
+    planned_start: Date de début prévue
+    planned_start_date: Date de début prévue
+    actual_start: Date de début réelle
+    actual_start_date: Date de début réelle
+    responsible: Responsable
+    milestone: Jalon
+    parent_task: Tâche parente
+    previous_task: Tâche précédente
+    child_tasks: Sous-tâches
+    requirements: Exigences
+
+# Formulaires
+form:
+    select_user: Sélectionner un utilisateur
+    choose_type: Choisir un type
+    choose_category: Choisir une catégorie
+    select_task: Sélectionner une tâche
+    select_requirements: Sélectionner les exigences
+    functional: Fonctionnelle
+    non_functional: Non fonctionnelle
+    data: Données
+    performance: Performance
+    user_interface: Interface utilisateur
+    quality: Qualité
+    services: Services
+    pending: En attente
+    in_progress: En cours
+    completed: Terminée
+
+# Connexion
+login:
+    title: Connexion
+    email: Email
+    password: Mot de passe
+    submit: Se connecter
+
+# Dashboard
+dashboard:
+    title: Tableau de bord
+    my_projects_summary: Résumé de mes projets
+    project: Projet
+    progress: Progression
+    coverage_rate: Taux de couverture
+    theoretical_end_date: Date de fin théorique
+    monthly_planning: Planning mensuel
+    date: Date
+    type: Type
+    label: Libellé
+    legend: Légende
+    planned: Prévu
+    actual: Réel
+    theoretical: Théorique
+    no_events: Aucun événement à afficher.
+    no_projects: Vous n'êtes impliqué dans aucun projet pour le moment.
+    back_to_projects: ← Retour à tous les projets
+
+# Emails
+email:
+    project_assigned:
+        greeting: Bonjour %name%,
+        message: Vous avez été assigné comme responsable du projet suivant
+        created: Créé le
+        action: Veuillez vous connecter à l'application pour voir les détails du projet et commencer à le gérer.
+        footer: Ceci est un message automatique du Gestionnaire de Projets.
+    milestone_assigned:
+        message: Vous avez été assigné comme responsable du jalon suivant
+        project: Projet
+        planned_delivery: Date de livraison prévue
+    milestone_completed:
+        message: Le jalon suivant a été marqué comme terminé
+        actual_delivery: Date de livraison réelle
+    task_assigned:
+        message: Vous avez été assigné comme responsable de la tâche suivante
+        milestone: Jalon
+        planned_start: Date de début prévue
+    task_completed:
+        message: La tâche suivante a été marquée comme terminée

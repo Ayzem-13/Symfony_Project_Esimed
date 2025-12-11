@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
 </head>
 <body>
-    <h1>Hello {{ responsible.firstName }} {{ responsible.lastName }},</h1>
+    <h1>{{ 'email.project_assigned.greeting'|trans({'%name%': responsible.firstName ~ ' ' ~ responsible.lastName}) }}</h1>
 
-    <p>You have been assigned as the responsible for the following project:</p>
+    <p>{{ 'email.project_assigned.message'|trans }}</p>
 
     <h2>{{ project.name }}</h2>
-    <p><strong>Created:</strong> {{ project.createdAt|date('d/m/Y H:i') }}</p>
+    <p><strong>{{ 'email.project_assigned.created'|trans }}:</strong> {{ project.createdAt|date('d/m/Y H:i') }}</p>
 
-    <p>Please log in to the application to view the project details and start managing it.</p>
+    <p>{{ 'email.project_assigned.action'|trans }}</p>
 
     <hr>
-    <p>This is an automated message from Project Manager.</p>
+    <p>{{ 'email.project_assigned.footer'|trans }}</p>
 </body>
 </html>

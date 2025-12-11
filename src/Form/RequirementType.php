@@ -16,26 +16,30 @@ class RequirementType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('description', TextareaType::class)
+            ->add('description', TextareaType::class, [
+                'label' => 'requirement.description',
+            ])
             ->add('type', EnumType::class, [
                 'class' => RequirementTypeEnum::class,
                 'choice_label' => fn(RequirementTypeEnum $choice) => match($choice) {
-                    RequirementTypeEnum::FUNCTIONAL => 'Functional',
-                    RequirementTypeEnum::NON_FUNCTIONAL => 'Non-functional',
+                    RequirementTypeEnum::FUNCTIONAL => 'form.functional',
+                    RequirementTypeEnum::NON_FUNCTIONAL => 'form.non_functional',
                 },
-                'placeholder' => 'Choose a type',
+                'placeholder' => 'form.choose_type',
+                'label' => 'requirement.type',
             ])
             ->add('category', EnumType::class, [
                 'class' => RequirementCategory::class,
                 'choice_label' => fn(RequirementCategory $choice) => match($choice) {
-                    RequirementCategory::DATA => 'Data',
-                    RequirementCategory::PERFORMANCE => 'Performance',
-                    RequirementCategory::USER_INTERFACE => 'User Interface',
-                    RequirementCategory::QUALITY => 'Quality',
-                    RequirementCategory::SERVICES => 'Services',
+                    RequirementCategory::DATA => 'form.data',
+                    RequirementCategory::PERFORMANCE => 'form.performance',
+                    RequirementCategory::USER_INTERFACE => 'form.user_interface',
+                    RequirementCategory::QUALITY => 'form.quality',
+                    RequirementCategory::SERVICES => 'form.services',
                 },
-                'placeholder' => 'Choose a category',
+                'placeholder' => 'form.choose_category',
                 'required' => false,
+                'label' => 'requirement.category',
             ])
         ;
     }

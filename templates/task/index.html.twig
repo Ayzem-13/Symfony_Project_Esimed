@@ -1,25 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Tasks - {{ milestone.label }}{% endblock %}
+{% block title %}{{ 'task.title'|trans }} - {{ milestone.label }}{% endblock %}
 
 {% block body %}
-<h1>Tasks for {{ milestone.label }}</h1>
+<h1>{{ 'task.title_for'|trans({'%milestone%': milestone.label}) }}</h1>
 
 {% if app.user %}
-    <a href="{{ path('app_task_new', {'id': milestone.id}) }}" class="btn">Create new task</a>
+    <a href="{{ path('app_task_new', {'id': milestone.id}) }}" class="btn">{{ 'task.create_new'|trans }}</a>
 {% endif %}
 
 {% if tasks %}
     <table>
         <thead>
             <tr>
-                <th>Label</th>
-                <th>Status</th>
-                <th>Workload (days)</th>
-                <th>Planned Start</th>
-                <th>Actual Start</th>
-                <th>Responsible</th>
-                <th>Actions</th>
+                <th>{{ 'task.label'|trans }}</th>
+                <th>{{ 'task.status'|trans }}</th>
+                <th>{{ 'task.workload_days'|trans }}</th>
+                <th>{{ 'task.planned_start'|trans }}</th>
+                <th>{{ 'task.actual_start'|trans }}</th>
+                <th>{{ 'task.responsible'|trans }}</th>
+                <th>{{ 'general.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -43,12 +43,12 @@
                 </td>
                 <td>{{ task.workloadDays }}</td>
                 <td>{{ task.plannedStartDate|date('Y-m-d') }}</td>
-                <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'N/A' }}</td>
+                <td>{{ task.actualStartDate ? task.actualStartDate|date('Y-m-d') : 'general.not_available'|trans }}</td>
                 <td>{% if task.responsible %}{{ task.responsible.email }}{% else %}-{% endif %}</td>
                 <td>
-                    <a href="{{ path('app_task_show', {'id': milestone.id, 'task': task.id}) }}">show</a>
+                    <a href="{{ path('app_task_show', {'id': milestone.id, 'task': task.id}) }}">{{ 'general.show'|trans }}</a>
                     {% if app.user %}
-                        <a href="{{ path('app_task_edit', {'id': milestone.id, 'task': task.id}) }}">edit</a>
+                        <a href="{{ path('app_task_edit', {'id': milestone.id, 'task': task.id}) }}">{{ 'general.edit'|trans }}</a>
                     {% endif %}
                 </td>
             </tr>
@@ -56,8 +56,8 @@
         </tbody>
     </table>
 {% else %}
-    <p>No tasks found.</p>
+    <p>{{ 'task.no_tasks'|trans }}</p>
 {% endif %}
 
-<a href="{{ path('app_milestone_index', {'slug': milestone.project.slug}) }}">Back to milestones</a>
+<a href="{{ path('app_milestone_index', {'slug': milestone.project.slug}) }}">{{ 'milestone.back_to_milestones'|trans }}</a>
 {% endblock %}

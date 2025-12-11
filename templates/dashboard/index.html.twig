@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}{{ 'dashboard.title'|trans }}{% endblock %}
 
 {% block body %}
-<h1>Dashboard - {{ app.user.firstName }} {{ app.user.lastName }}</h1>
+<h1>{{ 'dashboard.title'|trans }} - {{ app.user.firstName }} {{ app.user.lastName }}</h1>
 
-<h2>My Projects Summary</h2>
+<h2>{{ 'dashboard.my_projects_summary'|trans }}</h2>
 
 {% if projectsData %}
     <table>
         <thead>
             <tr>
-                <th>Project</th>
-                <th>Progress</th>
-                <th>Coverage Rate</th>
-                <th>Theoretical End Date</th>
-                <th>Actions</th>
+                <th>{{ 'dashboard.project'|trans }}</th>
+                <th>{{ 'dashboard.progress'|trans }}</th>
+                <th>{{ 'dashboard.coverage_rate'|trans }}</th>
+                <th>{{ 'dashboard.theoretical_end_date'|trans }}</th>
+                <th>{{ 'general.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -28,18 +28,18 @@
                     {% if data.theoreticalEndDate %}
                         {{ data.theoreticalEndDate|date('Y-m-d') }}
                     {% else %}
-                        N/A
+                        {{ 'general.not_available'|trans }}
                     {% endif %}
                 </td>
                 <td>
-                    <a href="{{ path('app_project_show', {'slug': data.project.slug}) }}">View</a>
+                    <a href="{{ path('app_project_show', {'slug': data.project.slug}) }}">{{ 'general.show'|trans }}</a>
                 </td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <h2>Monthly Planning</h2>
+    <h2>{{ 'dashboard.monthly_planning'|trans }}</h2>
 
     {% if calendarEvents|default([]) is not empty %}
         {% set currentMonth = null %}
@@ -55,10 +55,10 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Type</th>
-                            <th>Label</th>
-                            <th>Project</th>
+                            <th>{{ 'dashboard.date'|trans }}</th>
+                            <th>{{ 'dashboard.type'|trans }}</th>
+                            <th>{{ 'dashboard.label'|trans }}</th>
+                            <th>{{ 'dashboard.project'|trans }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -67,11 +67,11 @@
                 <td>{{ event.date|date('Y-m-d') }}</td>
                 <td>
                     {% if event.type == 'planned' %}
-                        <span style="color: blue;">Planned</span>
+                        <span style="color: blue;">{{ 'dashboard.planned'|trans }}</span>
                     {% elseif event.type == 'actual' %}
-                        <span style="color: green;">Actual</span>
+                        <span style="color: green;">{{ 'dashboard.actual'|trans }}</span>
                     {% elseif event.type == 'theoretical' %}
-                        <span style="color: orange;">Theoretical</span>
+                        <span style="color: orange;">{{ 'dashboard.theoretical'|trans }}</span>
                     {% endif %}
                 </td>
                 <td>{{ event.label }}</td>
@@ -81,17 +81,17 @@
         </tbody>
         </table>
 
-        <p><strong>Legend:</strong>
-            <span style="color: blue;">Planned</span> |
-            <span style="color: green;">Actual</span> |
-            <span style="color: orange;">Theoretical</span>
+        <p><strong>{{ 'dashboard.legend'|trans }}:</strong>
+            <span style="color: blue;">{{ 'dashboard.planned'|trans }}</span> |
+            <span style="color: green;">{{ 'dashboard.actual'|trans }}</span> |
+            <span style="color: orange;">{{ 'dashboard.theoretical'|trans }}</span>
         </p>
     {% else %}
-        <p>No events to display.</p>
+        <p>{{ 'dashboard.no_events'|trans }}</p>
     {% endif %}
 {% else %}
-    <p>You are not involved in any projects yet.</p>
+    <p>{{ 'dashboard.no_projects'|trans }}</p>
 {% endif %}
 
-<a href="{{ path('app_project_index') }}">← Back to all projects</a>
+<a href="{{ path('app_project_index') }}">{{ 'dashboard.back_to_projects'|trans }}</a>
 {% endblock %}

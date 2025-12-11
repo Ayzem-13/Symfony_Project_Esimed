@@ -38,38 +38,45 @@ class TaskType extends AbstractType
         $builder
             ->add('label', TextType::class, [
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.label',
             ])
             ->add('description', TextareaType::class, [
                 'attr' => ['class' => 'form-control', 'rows' => 4],
+                'label' => 'task.description',
             ])
             ->add('workloadDays', IntegerType::class, [
                 'attr' => ['class' => 'form-control', 'min' => 1],
+                'label' => 'task.workload_days',
             ])
             ->add('plannedStartDate', DateType::class, [
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.planned_start_date',
             ])
             ->add('actualStartDate', DateType::class, [
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
                 'required' => false,
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.actual_start_date',
             ])
             ->add('status', ChoiceType::class, [
                 'choices' => [
-                    TaskStatus::PENDING->getLabel() => TaskStatus::PENDING->value,
-                    TaskStatus::IN_PROGRESS->getLabel() => TaskStatus::IN_PROGRESS->value,
-                    TaskStatus::COMPLETED->getLabel() => TaskStatus::COMPLETED->value,
+                    'form.pending' => TaskStatus::PENDING->value,
+                    'form.in_progress' => TaskStatus::IN_PROGRESS->value,
+                    'form.completed' => TaskStatus::COMPLETED->value,
                 ],
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.status',
             ])
             ->add('responsible', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => fn(User $user) => $user->getEmail() . ' (' . $user->getFirstName() . ' ' . $user->getLastName() . ')',
-                'placeholder' => 'Select a user',
+                'placeholder' => 'form.select_user',
                 'autocomplete' => true,
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.responsible',
             ])
             ->add('previousTask', TaskAutocompleteField::class, [
                 'required' => false,
@@ -77,14 +84,16 @@ class TaskType extends AbstractType
                     'excluded_tasks' => $excludedTaskIds,
                     'milestone_id' => $milestoneId,
                 ],
+                'label' => 'task.previous_task',
             ])
             ->add('requirements', EntityType::class, [
                 'class' => Requirement::class,
                 'choice_label' => fn(Requirement $req) => substr($req->getDescription(), 0, 100) . (strlen($req->getDescription()) > 100 ? '...' : ''),
-                'placeholder' => 'Select requirements',
+                'placeholder' => 'form.select_requirements',
                 'multiple' => true,
                 'autocomplete' => true,
                 'attr' => ['class' => 'form-control'],
+                'label' => 'task.requirements',
             ])
         ;
     }

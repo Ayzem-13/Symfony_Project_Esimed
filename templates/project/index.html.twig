@@ -1,22 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Projects{% endblock %}
+{% block title %}{{ 'project.title'|trans }}{% endblock %}
 
 {% block body %}
-<h1>Projects</h1>
+<h1>{{ 'project.title'|trans }}</h1>
 
 {% if app.user %}
-    <a href="{{ path('app_project_new') }}">Create new</a>
+    <a href="{{ path('app_project_new') }}">{{ 'general.create_new'|trans }}</a>
 {% endif %}
 
 {% if projects %}
     <table>
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Responsible</th>
-                <th>Created</th>
-                <th>actions</th>
+                <th>{{ 'project.name'|trans }}</th>
+                <th>{{ 'project.responsible'|trans }}</th>
+                <th>{{ 'project.created_at'|trans }}</th>
+                <th>{{ 'general.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -26,9 +26,9 @@
                 <td>{% if project.responsible %}{{ project.responsible.firstName }} {{ project.responsible.lastName }}{% else %}-{% endif %}</td>
                 <td>{{ project.createdAt|date('Y-m-d H:i:s')}}</td>
                 <td>
-                    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">show</a>
+                    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">{{ 'general.show'|trans }}</a>
                     {% if app.user %}
-                        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">edit</a>
+                        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">{{ 'general.edit'|trans }}</a>
                     {% endif %}
                 </td>
             </tr>
@@ -36,6 +36,6 @@
         </tbody>
     </table>
 {% else %}
-    <p>No projects found.</p>
+    <p>{{ 'project.no_projects'|trans }}</p>
 {% endif %}
 {% endblock %}

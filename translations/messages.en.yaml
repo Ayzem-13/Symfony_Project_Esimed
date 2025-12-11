@@ -1,0 +1,160 @@
+# Navigation
+nav:
+    projects: Projects
+    dashboard: Dashboard
+    login: Login
+    logout: Logout
+    welcome: Welcome
+
+# General
+general:
+    create_new: Create new
+    edit: Edit
+    show: Show
+    delete: Delete
+    back_to_list: Back to list
+    save: Save
+    update: Update
+    actions: Actions
+    none: None
+    not_available: N/A
+    confirm_delete: Are you sure you want to delete this item?
+
+# Projects
+project:
+    title: Projects
+    new_title: New Project
+    edit_title: Edit Project
+    create_new: Create a new project
+    no_projects: No projects found.
+    name: Name
+    responsible: Responsible
+    created_at: Created at
+    updated_at: Updated at
+    view_requirements: View Requirements
+    view_milestones: View Milestones
+    back_to_project: Back to project
+
+# Requirements
+requirement:
+    title: Requirements
+    title_for: Requirements for %project%
+    new_title: New Requirement
+    edit_title: Edit Requirement
+    create_new: Create a new requirement
+    no_requirements: No requirements found.
+    description: Description
+    type: Type
+    category: Category
+    created_at: Created at
+    updated_at: Updated at
+
+# Milestones
+milestone:
+    title: Milestones
+    title_for: Milestones for %project%
+    new_title: New Milestone
+    create_new_for: Create new milestone for %project%
+    edit_title: Edit Milestone
+    create_new: Create a new milestone
+    no_milestones: No milestones found.
+    label: Label
+    planned_delivery: Planned Delivery Date
+    planned_delivery_date: Planned Delivery Date
+    actual_delivery: Actual Delivery Date
+    actual_delivery_date: Actual Delivery Date
+    responsible: Responsible
+    view_tasks: View Tasks
+    view_requirements: View Requirements
+    back_to_milestones: Back to milestones
+
+# Tasks
+task:
+    title: Tasks
+    title_for: Tasks for %milestone%
+    new_title: New Task
+    create_new_for: Create new task for %milestone%
+    edit_title: Edit Task
+    create_new: Create new task
+    no_tasks: No tasks found.
+    label: Label
+    description: Description
+    status: Status
+    workload_days: Workload (days)
+    planned_start: Planned Start Date
+    planned_start_date: Planned Start Date
+    actual_start: Actual Start Date
+    actual_start_date: Actual Start Date
+    responsible: Responsible
+    milestone: Milestone
+    parent_task: Parent Task
+    previous_task: Previous Task
+    child_tasks: Child Tasks
+    requirements: Requirements
+
+# Forms
+form:
+    select_user: Select a user
+    choose_type: Choose a type
+    choose_category: Choose a category
+    select_task: Select a task
+    select_requirements: Select requirements
+    functional: Functional
+    non_functional: Non-functional
+    data: Data
+    performance: Performance
+    user_interface: User Interface
+    quality: Quality
+    services: Services
+    pending: Pending
+    in_progress: In Progress
+    completed: Completed
+
+# Login
+login:
+    title: Login
+    email: Email
+    password: Password
+    submit: Login
+
+# Dashboard
+dashboard:
+    title: Dashboard
+    my_projects_summary: My Projects Summary
+    project: Project
+    progress: Progress
+    coverage_rate: Coverage Rate
+    theoretical_end_date: Theoretical End Date
+    monthly_planning: Monthly Planning
+    date: Date
+    type: Type
+    label: Label
+    legend: Legend
+    planned: Planned
+    actual: Actual
+    theoretical: Theoretical
+    no_events: No events to display.
+    no_projects: You are not involved in any projects yet.
+    back_to_projects: ← Back to all projects
+
+# Emails
+email:
+    project_assigned:
+        greeting: Hello %name%,
+        message: You have been assigned as the responsible for the following project
+        created: Created
+        action: Please log in to the application to view the project details and start managing it.
+        footer: This is an automated message from Project Manager.
+    milestone_assigned:
+        message: You have been assigned as the responsible for the following milestone
+        project: Project
+        planned_delivery: Planned delivery
+    milestone_completed:
+        message: The following milestone has been marked as completed
+        actual_delivery: Actual delivery
+    task_assigned:
+        message: You have been assigned as the responsible for the following task
+        milestone: Milestone
+        planned_start: Planned start date
+    task_completed:
+        message: The following task has been marked as completed

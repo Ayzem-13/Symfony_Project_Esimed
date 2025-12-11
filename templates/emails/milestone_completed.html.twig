@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
 </head>
 <body>
-    <h1>Congratulations {{ responsible.firstName }} {{ responsible.lastName }}!</h1>
+    <h1>{{ 'email.project_assigned.greeting'|trans({'%name%': responsible.firstName ~ ' ' ~ responsible.lastName}) }}</h1>
 
-    <p>The following milestone has been completed:</p>
+    <p>{{ 'email.milestone_completed.message'|trans }}</p>
 
     <h2>{{ milestone.label }}</h2>
-    <p><strong>Project:</strong> {{ milestone.project.name }}</p>
-    <p><strong>Delivered:</strong> {{ milestone.actualDeliveryDate|date('d/m/Y') }}</p>
+    <p><strong>{{ 'email.milestone_assigned.project'|trans }}:</strong> {{ milestone.project.name }}</p>
+    <p><strong>{{ 'email.milestone_completed.actual_delivery'|trans }}:</strong> {{ milestone.actualDeliveryDate|date('d/m/Y') }}</p>
 
     <hr>
-    <p>This is an automated message from Project Manager.</p>
+    <p>{{ 'email.project_assigned.footer'|trans }}</p>
 </body>
 </html>

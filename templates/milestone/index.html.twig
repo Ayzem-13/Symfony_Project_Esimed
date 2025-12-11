@@ -1,23 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Milestones - {{ project.name }}{% endblock %}
+{% block title %}{{ 'milestone.title'|trans }} - {{ project.name }}{% endblock %}
 
 {% block body %}
-    <h1>Milestones for {{ project.name }}</h1>
+    <h1>{{ 'milestone.title_for'|trans({'%project%': project.name}) }}</h1>
 
     {% if app.user %}
-        <a href="{{ path('app_milestone_new', {'slug': project.slug}) }}">Create new</a>
+        <a href="{{ path('app_milestone_new', {'slug': project.slug}) }}">{{ 'general.create_new'|trans }}</a>
     {% endif %}
 
     {% if milestones %}
         <table>
             <thead>
                 <tr>
-                    <th>Label</th>
-                    <th>Planned Delivery</th>
-                    <th>Actual Delivery</th>
-                    <th>Responsible</th>
-                    <th>actions</th>
+                    <th>{{ 'milestone.label'|trans }}</th>
+                    <th>{{ 'milestone.planned_delivery'|trans }}</th>
+                    <th>{{ 'milestone.actual_delivery'|trans }}</th>
+                    <th>{{ 'milestone.responsible'|trans }}</th>
+                    <th>{{ 'general.actions'|trans }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,11 +28,11 @@
                     <td>{{ milestone.actualDeliveryDate ? milestone.actualDeliveryDate|date('Y-m-d H:i:s') : '' }}</td>
                     <td>{% if milestone.responsible %}{{ milestone.responsible.email }}{% else %}-{% endif %}</td>
                     <td>
-                        <a href="{{ path('app_milestone_show', {'slug': project.slug, 'id': milestone.id}) }}">show</a>
+                        <a href="{{ path('app_milestone_show', {'slug': project.slug, 'id': milestone.id}) }}">{{ 'general.show'|trans }}</a>
                         {% if app.user %}
-                            <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">edit</a>
+                            <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">{{ 'general.edit'|trans }}</a>
                         {% endif %}
-                            <a href="{{ path('app_task_index', {'id': milestone.id}) }}">view tasks</a>
+                            <a href="{{ path('app_task_index', {'id': milestone.id}) }}">{{ 'milestone.view_tasks'|trans }}</a>
 
                     </td>
                 </tr>
@@ -40,9 +40,9 @@
             </tbody>
         </table>
     {% else %}
-        <p>No milestones found.</p>
+        <p>{{ 'milestone.no_milestones'|trans }}</p>
     {% endif %}
 
-    <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">View Requirements</a>
-    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">Back to project</a>
+    <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">{{ 'project.view_requirements'|trans }}</a>
+    <a href="{{ path('app_project_show', {'slug': project.slug}) }}">{{ 'project.back_to_project'|trans }}</a>
 {% endblock %}

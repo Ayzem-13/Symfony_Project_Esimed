@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Milestone - {{ milestone.label }}{% endblock %}
+{% block title %}{{ 'milestone.title'|trans }} - {{ milestone.label }}{% endblock %}
 
 {% block body %}
     <h1>{{ milestone.label }}</h1>
@@ -8,30 +8,30 @@
     <table>
         <tbody>
             <tr>
-                <th>Label</th>
+                <th>{{ 'milestone.label'|trans }}</th>
                 <td>{{ milestone.label }}</td>
             </tr>
             <tr>
-                <th>Planned Delivery Date</th>
+                <th>{{ 'milestone.planned_delivery'|trans }}</th>
                 <td>{{ milestone.plannedDeliveryDate|date('Y-m-d H:i:s') }}</td>
             </tr>
             <tr>
-                <th>Actual Delivery Date</th>
+                <th>{{ 'milestone.actual_delivery'|trans }}</th>
                 <td>{{ milestone.actualDeliveryDate ? milestone.actualDeliveryDate|date('Y-m-d H:i:s') : '' }}</td>
             </tr>
             <tr>
-                <th>Responsible</th>
+                <th>{{ 'milestone.responsible'|trans }}</th>
                 <td>{% if milestone.responsible %}{{ milestone.responsible.email }}{% else %}-{% endif %}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_task_index', {'id': milestone.id}) }}">view tasks</a>
+    <a href="{{ path('app_task_index', {'id': milestone.id}) }}">{{ 'milestone.view_tasks'|trans }}</a>
 
-    <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">back to list</a>
+    <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">{{ 'general.back_to_list'|trans }}</a>
 
     {% if app.user %}
-        <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">edit</a>
+        <a href="{{ path('app_milestone_edit', {'slug': project.slug, 'id': milestone.id}) }}">{{ 'general.edit'|trans }}</a>
 
         {{ include('milestone/_delete_form.html.twig') }}
     {% endif %}

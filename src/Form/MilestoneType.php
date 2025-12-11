@@ -16,21 +16,26 @@ class MilestoneType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('label', TextType::class)
+            ->add('label', TextType::class, [
+                'label' => 'milestone.label',
+            ])
             ->add('plannedDeliveryDate', DateType::class, [
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
+                'label' => 'milestone.planned_delivery_date',
             ])
             ->add('actualDeliveryDate', DateType::class, [
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
                 'required' => false,
+                'label' => 'milestone.actual_delivery_date',
             ])
             ->add('responsible', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => fn(User $user) => $user->getEmail() . ' (' . $user->getFirstName() . ' ' . $user->getLastName() . ')',
-                'placeholder' => 'Select a user',
+                'placeholder' => 'form.select_user',
                 'autocomplete' => true,
+                'label' => 'milestone.responsible',
             ])
         ;
     }

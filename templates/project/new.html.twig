@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Project{% endblock %}
+{% block title %}{{ 'project.new_title'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Create new Project</h1>
+    <h1>{{ 'project.new_title'|trans }}</h1>
 
     {{ include('project/_form.html.twig') }}
 
-    <a href="{{ path('app_project_index') }}">back to list</a>
+    <a href="{{ path('app_project_index') }}">{{ 'general.back_to_list'|trans }}</a>
 {% endblock %}

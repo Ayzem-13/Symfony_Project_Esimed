@@ -8,33 +8,33 @@
     <table>
         <tbody>
             <tr>
-                <th>Name</th>
+                <th>{{ 'project.name'|trans }}</th>
                 <td>{{ project.name }}</td>
             </tr>
             <tr>
-                <th>Responsible</th>
+                <th>{{ 'project.responsible'|trans }}</th>
                 <td>{% if project.responsible %}{{ project.responsible.firstName }} {{ project.responsible.lastName }}{% else %}-{% endif %}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
+                <th>{{ 'project.created_at'|trans }}</th>
                 <td>{{ project.createdAt|date('Y-m-d H:i:s') }}</td>
             </tr>
             <tr>
-                <th>UpdatedAt</th>
+                <th>{{ 'project.updated_at'|trans }}</th>
                 <td>{{ project.updatedAt|date('Y-m-d H:i:s') }}</td>
             </tr>
         </tbody>
     </table>
 
     <div>
-        <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">View Requirements</a>
-        <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">View Milestones</a>
+        <a href="{{ path('app_requirement_index', {'slug': project.slug}) }}">{{ 'project.view_requirements'|trans }}</a>
+        <a href="{{ path('app_milestone_index', {'slug': project.slug}) }}">{{ 'project.view_milestones'|trans }}</a>
     </div>
 
-    <a href="{{ path('app_project_index') }}">back to list</a>
+    <a href="{{ path('app_project_index') }}">{{ 'general.back_to_list'|trans }}</a>
 
     {% if app.user %}
-        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">edit</a>
+        <a href="{{ path('app_project_edit', {'slug': project.slug}) }}">{{ 'general.edit'|trans }}</a>
 
         {{ include('project/_delete_form.html.twig') }}
     {% endif %}

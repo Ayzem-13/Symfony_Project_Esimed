@@ -18,7 +18,7 @@ class TaskAutocompleteField extends AbstractType
     {
         $resolver->setDefaults([
             'class' => Task::class,
-            'placeholder' => 'Select a previous task',
+            'placeholder' => 'form.select_task',
             'choice_label' => 'label',
             'searchable_fields' => ['label', 'description'],
             'query_builder' => function (Options $options) {
