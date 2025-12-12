@@ -99,6 +99,7 @@ php bin/console app:create-user --email=user@example.com --firstName=John --last
 ```bash
 php bin/console doctrine:database:create --env=test
 php bin/console doctrine:migrations:migrate --env=test
+php bin/console doctrine:fixtures:load --env=test
 ```
 
 ### Run all tests
@@ -110,6 +111,9 @@ php bin/phpunit
 ### Run a specific test group
 
 ```bash
+#Full tests
+php bin/phpunit tests
+
 # Controller tests
 php bin/phpunit tests/Controller/
 
