@@ -1,0 +1,4 @@
+# Validations
+task:
+    requirements:
+        same_project: All requirements of a task must belong to the same project as the milestone.

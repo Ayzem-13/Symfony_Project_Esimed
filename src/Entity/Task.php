@@ -17,6 +17,8 @@ use Symfony\Component\Serializer\Annotation\Groups;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Bridge\Doctrine\Types\UuidType;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: TaskRepository::class)]
 #[ApiResource(
@@ -300,5 +302,31 @@ class Task
         $this->requirements->removeElement($requirement);
 
         return $this;
+    }
+
+    /**
+     * Validates that all requirements belong to the same project as the milestone.
+     */
+    #[Assert\Callback]
+    public function validateRequirementsProject(ExecutionContextInterface $context): void
+    {
+        if ($this->milestone === null) {
+            return;
+        }
+
+        $milestoneProject = $this->milestone->getProject();
+        if ($milestoneProject === null) {
+            return;
+        }
+
+        foreach ($this->requirements as $requirement) {
+            $requirementProject = $requirement->getProject();
+            if ($requirementProject === null || $requirementProject->getId()?->toRfc4122() !== $milestoneProject->getId()?->toRfc4122()) {
+                $context->buildViolation('task.requirements.same_project')
+                    ->atPath('requirements')
+                    ->addViolation();
+                return;
+            }
+        }
     }
 }

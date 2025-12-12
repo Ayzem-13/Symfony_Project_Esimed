@@ -51,8 +51,10 @@ final class DashboardController extends AbstractController
                     $calendarEvents[] = [
                         'date' => $milestone->getPlannedDeliveryDate(),
                         'type' => 'planned',
-                        'label' => $milestone->getLabel() . ' (Planned)',
+                        'label' => $milestone->getLabel(),
                         'project' => $project->getName(),
+                        'projectSlug' => $project->getSlug(),
+                        'milestoneId' => $milestone->getId(),
                     ];
                 }
 
@@ -61,8 +63,10 @@ final class DashboardController extends AbstractController
                     $calendarEvents[] = [
                         'date' => $milestone->getActualDeliveryDate(),
                         'type' => 'actual',
-                        'label' => $milestone->getLabel() . ' (Actual)',
+                        'label' => $milestone->getLabel(),
                         'project' => $project->getName(),
+                        'projectSlug' => $project->getSlug(),
+                        'milestoneId' => $milestone->getId(),
                     ];
                 }
 
@@ -72,8 +76,10 @@ final class DashboardController extends AbstractController
                     $calendarEvents[] = [
                         'date' => $theoreticalDate,
                         'type' => 'theoretical',
-                        'label' => $milestone->getLabel() . ' (Theoretical)',
+                        'label' => $milestone->getLabel(),
                         'project' => $project->getName(),
+                        'projectSlug' => $project->getSlug(),
+                        'milestoneId' => $milestone->getId(),
                     ];
                 }
             }

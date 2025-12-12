@@ -1,0 +1,4 @@
+# Validations
+task:
+    requirements:
+        same_project: Toutes les exigences d'une tâche doivent appartenir au même projet que le jalon.

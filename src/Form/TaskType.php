@@ -4,7 +4,6 @@ namespace App\Form;
 
 use App\Entity\Task;
 use App\Entity\User;
-use App\Entity\Requirement;
 use App\Enum\TaskStatus;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -29,10 +28,15 @@ class TaskType extends AbstractType
             $excludedTaskIds = $this->collectExcludedTaskIds($task);
         }
 
-        // Get the milestone ID
+        // Get the milestone and project
         $milestoneId = null;
+        $projectId = null;
         if ($task && $task->getMilestone()) {
             $milestoneId = (string) $task->getMilestone()->getId();
+            $project = $task->getMilestone()->getProject();
+            if ($project && $project->getId()) {
+                $projectId = (string) $project->getId();
+            }
         }
 
         $builder
@@ -86,13 +90,10 @@ class TaskType extends AbstractType
                 ],
                 'label' => 'task.previous_task',
             ])
-            ->add('requirements', EntityType::class, [
-                'class' => Requirement::class,
-                'choice_label' => fn(Requirement $req) => substr($req->getDescription(), 0, 100) . (strlen($req->getDescription()) > 100 ? '...' : ''),
-                'placeholder' => 'form.select_requirements',
-                'multiple' => true,
-                'autocomplete' => true,
-                'attr' => ['class' => 'form-control'],
+            ->add('requirements', TaskRequirementAutocompleteField::class, [
+                'extra_options' => [
+                    'project_id' => $projectId,
+                ],
                 'label' => 'task.requirements',
             ])
         ;

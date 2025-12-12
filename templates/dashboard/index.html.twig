@@ -74,8 +74,16 @@
                         <span style="color: orange;">{{ 'dashboard.theoretical'|trans }}</span>
                     {% endif %}
                 </td>
-                <td>{{ event.label }}</td>
-                <td>{{ event.project }}</td>
+                <td>
+                    <a href="{{ path('app_milestone_show', {'slug': event.projectSlug, 'id': event.milestoneId}) }}">
+                        {{ event.label }}
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ path('app_project_show', {'slug': event.projectSlug}) }}">
+                        {{ event.project }}
+                    </a>
+                </td>
             </tr>
         {% endfor %}
         </tbody>
